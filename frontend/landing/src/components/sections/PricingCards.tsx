@@ -36,6 +36,18 @@ export default function PricingCards({ plans }: PricingCardsProps) {
   return (
     <Box id="pricing" sx={{ bgcolor: '#F8FAFC', py: { xs: 6, md: 10 }, scrollMarginTop: '80px' }}>
       <Container maxWidth="lg">
+        <Typography
+          variant="h3"
+          align="center"
+          sx={{
+            fontWeight: 700,
+            color: '#0F4C81',
+            fontSize: { xs: '1.5rem', md: '2rem' },
+            mb: 5,
+          }}
+        >
+          Elige el plan que se adapte a tus objetivos
+        </Typography>
         <Grid container spacing={3} sx={{ justifyContent: 'center' }}>
           {plans.map((plan, idx) => {
             const currentPrice = webEnabled ? plan.hiddenPrice : plan.price;

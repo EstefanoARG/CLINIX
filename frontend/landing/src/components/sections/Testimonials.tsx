@@ -74,7 +74,12 @@ export default function Testimonials({ reviews }: TestimonialsProps) {
 
         <Box ref={emblaRef} sx={{ overflow: 'hidden', cursor: reviews.length > 1 ? 'grab' : 'default' }}>
           <Box sx={{ display: 'flex', touchAction: 'pan-y' }}>
-            {reviews.map((review, idx) => (
+            {reviews.map((review, idx) => {
+              const localImages: Record<string, string> = {
+                'Dr. Ricardo Munoz Leon': '/images/dr-ricardo-munoz-leon.png',
+              };
+              const avatarSrc = localImages[review.name] || review.avatar || undefined;
+              return (
               <Box key={`${review.name}-${idx}`} sx={{ flex: '0 0 100%', minWidth: 0, px: { xs: 1, md: 4 } }}>
                 <Box
                   sx={{
@@ -94,7 +99,7 @@ export default function Testimonials({ reviews }: TestimonialsProps) {
                     "{review.text}"
                   </Typography>
                   <Avatar
-                    src={review.avatar ?? undefined}
+                    src={avatarSrc}
                     alt={review.name}
                     sx={{
                       width: 72, height: 72, mx: 'auto', mb: 2, border: '3px solid #DBEAFE',
@@ -113,7 +118,8 @@ export default function Testimonials({ reviews }: TestimonialsProps) {
                   </Typography>
                 </Box>
               </Box>
-            ))}
+            );
+            })}
           </Box>
         </Box>
 
