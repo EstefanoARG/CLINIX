@@ -193,7 +193,7 @@ def _seed_landing_data(db: Session) -> None:
             LandingMetric(Slug="clinicas", Icono="building", Etiqueta="Clinicas", Valor=0, Sufijo="+", Fuente="clinicas_count", Orden=1),
             LandingMetric(Slug="pacientes", Icono="users", Etiqueta="Pacientes", Valor=0, Sufijo="+", Fuente="pacientes_count", Orden=2),
             LandingMetric(Slug="disponibilidad", Icono="shield", Etiqueta="Disponibilidad", Valor=99.9, Sufijo="%", Fuente="manual", Orden=3),
-            LandingMetric(Slug="soporte", Icono="headphones", Etiqueta="", Valor=24, Sufijo="/7 Soporte", Fuente="manual", Orden=4),
+            LandingMetric(Slug="soporte", Icono="headphones", Etiqueta="Soporte", Valor=24, Sufijo="/7", Fuente="manual", Orden=4),
         ])
 
     if db.query(LandingTestimonial).count() == 0:
@@ -202,7 +202,7 @@ def _seed_landing_data(db: Session) -> None:
                 Nombre="Dr. Ricardo Munoz Leon",
                 Especialidad="Pediatra",
                 Ubicacion="Lima",
-                AvatarURL="https://pro.clinix.pe/hubfs/2021%20DOC%20FAC%20merge%20project/Peru/Customers/Headshots/pe-headshot-ricardo-munoz-leon.png",
+                AvatarURL="/images/dr-ricardo-munoz-leon.png",
                 Texto="Luego de utilizar CLINIX he visto un gran crecimiento en mi lista de pacientes y una mejor comunicacion con ellos.",
                 Orden=1,
             ),

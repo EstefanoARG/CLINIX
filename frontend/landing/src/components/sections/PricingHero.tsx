@@ -163,35 +163,7 @@ export default function HeroSection() {
                 </Box>
               </motion.div>
 
-              <motion.div variants={itemVariants}>
-                <Typography
-                  sx={{
-                    fontWeight: 700,
-                    color: '#0F4C81',
-                    fontSize: { xs: '1.1rem', md: '1.25rem' },
-                    mb: 0.5,
-                  }}
-                >
-                  Elige el plan que se adapte a tus objetivos
-                </Typography>
-                <Typography variant="body1" sx={{ color: '#475569', fontWeight: 400 }}>
-                  O prueba nuestro{' '}
-                  <Box
-                    component="a"
-                    href="#pricing"
-                    sx={{
-                      color: '#2563EB',
-                      textDecoration: 'underline',
-                      cursor: 'pointer',
-                      fontWeight: 600,
-                      '&:hover': { color: '#1D4ED8' },
-                    }}
-                  >
-                    perfil gratuito
-                  </Box>
-                  .
-                </Typography>
-              </motion.div>
+
             </motion.div>
           </Box>
 

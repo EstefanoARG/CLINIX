@@ -11,7 +11,6 @@ const ComparisonTable = lazy(() => import('../components/sections/ComparisonTabl
 const Testimonials = lazy(() => import('../components/sections/Testimonials'));
 const SupportSection = lazy(() => import('../components/sections/SupportSection'));
 const FAQ = lazy(() => import('../components/sections/FAQ'));
-const ExistingCustomer = lazy(() => import('../components/sections/ExistingCustomer'));
 const ContactForm = lazy(() => import('../components/sections/ContactForm'));
 
 export default function HomePage() {
@@ -63,7 +62,6 @@ export default function HomePage() {
       <Testimonials reviews={data.testimonials} />
       <SupportSection />
       <FAQ items={data.faqs} />
-      <ExistingCustomer />
       <ContactForm />
     </Box>
   );

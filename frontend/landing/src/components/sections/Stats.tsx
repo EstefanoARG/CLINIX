@@ -38,6 +38,11 @@ export default function Stats({ metrics }: StatsProps) {
         >
           {metrics.map((metric, idx) => {
             const Icon = metricIcons[metric.icon] ?? ShieldCheck;
+
+            const hasSuffixLabel = !metric.label && metric.suffix && /^\S+\s+\S+/u.test(metric.suffix);
+            const shortSuffix = hasSuffixLabel ? metric.suffix.replace(/\s+\S+$/u, '') : metric.suffix;
+            const suffixLabel = hasSuffixLabel ? metric.suffix.match(/\S+$/u)?.[0] ?? '' : '';
+
             return (
               <motion.div
                 key={metric.id}
@@ -87,13 +92,13 @@ export default function Stats({ metrics }: StatsProps) {
                         end={metric.value}
                         duration={2}
                         decimals={metric.value % 1 !== 0 ? 1 : 0}
-                        suffix={metric.suffix}
+                        suffix={shortSuffix}
                       />
                     )}
                   </Typography>
-                  {metric.label && (
+                  {(metric.label || suffixLabel) && (
                     <Typography variant="body2" sx={{ color: '#64748b', mt: 0.5, fontWeight: 500 }}>
-                      {metric.label}
+                      {metric.label || suffixLabel}
                     </Typography>
                   )}
                 </Box>

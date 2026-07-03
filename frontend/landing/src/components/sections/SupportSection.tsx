@@ -41,8 +41,8 @@ export default function SupportSection() {
           <Box
             sx={{
               width: { xs: '100%', md: '50%' },
-              px: { xs: 3, md: 5 },
-              py: { xs: 4, md: 6 },
+              px: { xs: 3, md: 4 },
+              py: { xs: 3, md: 4 },
               display: 'flex',
               alignItems: 'center',
             }}
@@ -76,11 +76,11 @@ export default function SupportSection() {
               </Box>
               <Typography
                 variant="h4"
-                sx={{ color: '#0F172A', fontWeight: 800, mb: 2, fontSize: { xs: '1.5rem', md: '2rem' }, lineHeight: 1.3 }}
+                sx={{ color: '#0F172A', fontWeight: 800, mb: 1.5, fontSize: { xs: '1.25rem', md: '1.5rem' }, lineHeight: 1.3 }}
               >
                 Capacitación y soporte constante incluido en todos los planes
               </Typography>
-              <Typography variant="body1" sx={{ color: '#475569', mb: 4, lineHeight: 1.7, fontSize: '1.05rem' }}>
+              <Typography variant="body1" sx={{ color: '#475569', mb: 3, lineHeight: 1.6, fontSize: '0.95rem' }}>
                 Te guiaremos en cada paso. Nuestro equipo estará para ti, desde la configuración de
                 tu consulta hasta que domines cada una de las funcionalidades. ¡Obtén ayuda rápida
                 y confiable siempre!
@@ -91,8 +91,8 @@ export default function SupportSection() {
                 sx={{
                   background: 'linear-gradient(135deg, #2563EB 0%, #0F4C81 100%)',
                   color: '#fff',
-                  px: 4,
-                  py: 1.8,
+                  px: 3,
+                  py: 1.2,
                   borderRadius: '12px',
                   fontWeight: 600,
                   fontSize: '0.95rem',

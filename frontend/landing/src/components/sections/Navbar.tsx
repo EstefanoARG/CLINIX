@@ -22,14 +22,7 @@ import { motion } from 'framer-motion';
 const navLinks = [
   { label: 'Producto', href: '#' },
   { label: 'Precios', href: '#pricing' },
-  {
-    label: 'Recursos gratuitos',
-    href: '#',
-    children: [
-      { label: 'Guías', href: '#', desc: 'Manuales que le ayudarán a sacarle el máximo provecho.' },
-      { label: 'Preguntas frecuentes', href: '#faq', desc: 'Respuestas a las dudas más frecuentes.' },
-    ],
-  },
+  { label: 'Preguntas frecuentes', href: '#faq' },
 ];
 
 const SECTION_IDS = ['pricing', 'faq'];

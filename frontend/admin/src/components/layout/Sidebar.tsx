@@ -10,7 +10,6 @@ import LocalHospitalIcon from '@mui/icons-material/LocalHospital';
 import BusinessIcon from '@mui/icons-material/Business';
 import MeetingRoomIcon from '@mui/icons-material/MeetingRoom';
 import CalendarMonthIcon from '@mui/icons-material/CalendarMonth';
-import BookOnlineIcon from '@mui/icons-material/BookOnline';
 import InboxIcon from '@mui/icons-material/Inbox';
 import HotelIcon from '@mui/icons-material/Hotel';
 import AssignmentIcon from '@mui/icons-material/Assignment';
@@ -38,7 +37,6 @@ const menuItems: MenuItem[] = [
   { label: 'Departamentos', path: '/departamentos', icon: <BusinessIcon />, roles: ['Administrador'] },
   { label: 'Ubicaciones', path: '/ubicaciones', icon: <MeetingRoomIcon />, roles: ['Administrador'] },
   { label: 'Citas', path: '/citas', icon: <CalendarMonthIcon />, roles: ['Administrador', 'Recepcionista'] },
-  { label: 'Reservas Web', path: '/reservas', icon: <BookOnlineIcon />, roles: ['Administrador', 'Recepcionista'] },
   { label: 'Habitaciones', path: '/habitaciones', icon: <HotelIcon />, roles: ['Administrador'] },
   { label: 'Admisiones', path: '/admisiones', icon: <AssignmentIcon />, roles: ['Administrador', 'Recepcionista', 'Enfermero'] },
   { label: 'Auditoría', path: '/auditoria', icon: <ReceiptLongIcon />, roles: ['Administrador'] },

@@ -1,28 +1,12 @@
-import { Box, Container, Typography, Button, Grid, Link, Divider } from '@mui/material';
+import { Box, Container, Typography, Button, Grid, Divider } from '@mui/material';
 import { HeartPulse, ExternalLink } from 'lucide-react';
-
-const countryLinks = [
-  { label: 'Polonia', href: 'https://pro.znanylekarz.pl/' },
-  { label: 'Turquía', href: 'https://pro.doktortakvimi.com/' },
-  { label: 'España', href: 'https://pro.clinix.es/' },
-  { label: 'Italia', href: 'https://pro.miodottore.it/' },
-  { label: 'Alemania', href: 'https://pro.jameda.de/' },
-  { label: 'República Checa', href: 'https://pro.znamylekar.cz/' },
-  { label: 'Portugal', href: 'https://www.clinix.com.pt/' },
-  { label: 'México', href: 'https://pro.clinix.com.mx/' },
-  { label: 'Chile', href: 'https://pro.clinix.cl/' },
-  { label: 'Brasil', href: 'https://pro.clinix.com.br/' },
-  { label: 'Argentina', href: 'https://pro.clinix.com/ar' },
-  { label: 'Perú', href: 'https://pro.clinix.pe/' },
-  { label: 'Colombia', href: 'https://pro.clinix.co/' },
-];
 
 export default function Footer() {
   return (
     <Box component="footer" sx={{ bgcolor: '#0F172A', py: { xs: 6, md: 8 } }}>
       <Container maxWidth="lg">
         <Grid container spacing={6}>
-          <Grid size={{ xs: 12, md: 4 }}>
+          <Grid size={{ xs: 12, md: 6 }}>
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, mb: 2 }}>
               <HeartPulse size={28} color="#2563EB" strokeWidth={2} />
               <Typography
@@ -37,16 +21,7 @@ export default function Footer() {
                 CLINIX
               </Typography>
             </Box>
-            <Typography
-              variant="body2"
-              sx={{ color: '#94A3B8', mb: 2, lineHeight: 1.7, fontFamily: 'Inter, sans-serif' }}
-            >
-              CLINIX Internet SL
-              <br />
-              C/ Josep Pla 2 - Edificio B2, planta 13
-              <br />
-              08019 Barcelona, España
-            </Typography>
+
             <Button
               variant="outlined"
               href="#contact"
@@ -152,82 +127,7 @@ export default function Footer() {
             </Box>
           </Grid>
 
-          <Grid size={{ xs: 12, md: 8 }} sx={{ display: 'flex', justifyContent: { md: 'flex-end' } }}>
-            <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: { xs: 4, sm: 8 } }}>
-              <Box>
-                <Typography
-                  variant="subtitle2"
-                  sx={{ color: '#FFFFFF', fontWeight: 700, mb: 2, fontFamily: 'Inter, sans-serif', fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.5px' }}
-                >
-                  Más vistos
-                </Typography>
-                <Link
-                  href="#"
-                  variant="body2"
-                  sx={{ color: '#94A3B8', display: 'block', mb: 0.75, textDecoration: 'none', '&:hover': { color: '#2563EB' }, fontFamily: 'Inter, sans-serif' }}
-                >
-                  Producto
-                </Link>
-                <Link
-                  href="#pricing"
-                  variant="body2"
-                  sx={{ color: '#94A3B8', display: 'block', mb: 0.75, textDecoration: 'none', '&:hover': { color: '#2563EB' }, fontFamily: 'Inter, sans-serif' }}
-                >
-                  Precios
-                </Link>
-                <Link
-                  href="#"
-                  variant="body2"
-                  sx={{ color: '#94A3B8', display: 'block', mb: 0.75, textDecoration: 'none', '&:hover': { color: '#2563EB' }, fontFamily: 'Inter, sans-serif' }}
-                >
-                  Guías
-                </Link>
-                <Link
-                  href="#faq"
-                  variant="body2"
-                  sx={{ color: '#94A3B8', display: 'block', textDecoration: 'none', '&:hover': { color: '#2563EB' }, fontFamily: 'Inter, sans-serif' }}
-                >
-                  Preguntas frecuentes
-                </Link>
-              </Box>
-              <Box>
-                <Typography
-                  variant="subtitle2"
-                  sx={{ color: '#FFFFFF', fontWeight: 700, mb: 2, fontFamily: 'Inter, sans-serif', fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.5px' }}
-                >
-                  CLINIX
-                </Typography>
-                <Link
-                  href="#"
-                  variant="body2"
-                  sx={{ color: '#94A3B8', display: 'block', mb: 0.75, textDecoration: 'none', '&:hover': { color: '#2563EB' }, fontFamily: 'Inter, sans-serif' }}
-                >
-                  Quiénes somos
-                </Link>
-                <Link
-                  href="#"
-                  variant="body2"
-                  sx={{ color: '#94A3B8', display: 'block', mb: 0.75, textDecoration: 'none', '&:hover': { color: '#2563EB' }, fontFamily: 'Inter, sans-serif' }}
-                >
-                  Términos y condiciones
-                </Link>
-                <Link
-                  href="#"
-                  variant="body2"
-                  sx={{ color: '#94A3B8', display: 'block', mb: 0.75, textDecoration: 'none', '&:hover': { color: '#2563EB' }, fontFamily: 'Inter, sans-serif' }}
-                >
-                  Protección de datos
-                </Link>
-                <Link
-                  href="#"
-                  variant="body2"
-                  sx={{ color: '#94A3B8', display: 'block', textDecoration: 'none', '&:hover': { color: '#2563EB' }, fontFamily: 'Inter, sans-serif' }}
-                >
-                  Activar telemedicina
-                </Link>
-              </Box>
-            </Box>
-          </Grid>
+
         </Grid>
 
         <Divider sx={{ my: 5, borderColor: '#1E293B' }} />
@@ -257,34 +157,7 @@ export default function Footer() {
           </Typography>
         </Box>
 
-        <Box
-          sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.5, alignItems: 'center' }}
-        >
-          <Typography
-            variant="caption"
-            sx={{ color: '#64748B', mr: 1, fontFamily: 'Inter, sans-serif', whiteSpace: 'nowrap' }}
-          >
-            Somos líderes en 13 países:
-          </Typography>
-          {countryLinks.map((c) => (
-            <Link
-              key={c.label}
-              href={c.href}
-              target="_blank"
-              variant="caption"
-              sx={{
-                color: '#64748B',
-                mx: 0.5,
-                whiteSpace: 'nowrap',
-                textDecoration: 'none',
-                '&:hover': { color: '#2563EB' },
-                fontFamily: 'Inter, sans-serif',
-              }}
-            >
-              {c.label}
-            </Link>
-          ))}
-        </Box>
+
       </Container>
     </Box>
   );
