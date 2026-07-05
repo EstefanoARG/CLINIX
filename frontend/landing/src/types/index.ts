@@ -69,5 +69,13 @@ export interface LandingContactPayload {
   phone: string;
   contactSchedule?: string;
   implementationArea: string;
+  clinicName: string;
+  clinicRuc: string;
+  clinicAddress: string;
+  selectedPlan: string;
+  cardholderName: string;
+  cardNumber: string;
+  cardExpiry: string;
+  cardCvv: string;
   acceptsMarketing: boolean;
 }

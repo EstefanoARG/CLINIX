@@ -95,15 +95,17 @@ class PacienteService:
             raise NotFoundError("Paciente not found")
         return paciente
 
-    def list(self, skip: int = 0, limit: int = 100, activo: bool | None = None) -> dict:
+    def list(self, skip: int = 0, limit: int = 100, activo: bool | None = None, clinical_id: int | None = None) -> dict:
         query = self.db.query(Paciente)
+        if clinical_id is not None:
+            query = query.filter(Paciente.ClinicalID == clinical_id)
         if activo is not None:
             query = query.filter(Paciente.Activo == activo)
         total = query.count()
         items = query.order_by(Paciente.FechaRegistro.desc()).offset(skip).limit(limit).all()
         return {"items": [_paciente_to_dict(p) for p in items], "total": total}
 
-    def search(self, q: str, skip: int = 0, limit: int = 100) -> dict:
+    def search(self, q: str, skip: int = 0, limit: int = 100, clinical_id: int | None = None) -> dict:
         pattern = f"%{q}%"
         query = self.db.query(Paciente).filter(
             Paciente.DNI.ilike(pattern)
@@ -111,6 +113,8 @@ class PacienteService:
             | Paciente.Apellido.ilike(pattern)
             | Paciente.Email.ilike(pattern)
         )
+        if clinical_id is not None:
+            query = query.filter(Paciente.ClinicalID == clinical_id)
         query = query.order_by(Paciente.FechaRegistro.desc())
         total = query.count()
         items = query.offset(skip).limit(limit).all()

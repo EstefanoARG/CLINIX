@@ -7,9 +7,10 @@ from app.core.exceptions import NotFoundError, ConflictError
 from app.core.security import hash_password
 from app.models import (
     Especialidad, Departamento, UbicacionFisica,
-    Medico, Enfermero, HorarioMedico, Usuario, Role,
+    Medico, Enfermero, HorarioMedico, Usuario, Role, Clinica,
 )
 from app.modules.personal.schemas import (
+    ClinicaUpdate,
     EspecialidadCreate, EspecialidadUpdate,
     DepartamentoCreate, DepartamentoUpdate,
     UbicacionFisicaCreate, UbicacionFisicaUpdate,
@@ -101,6 +102,59 @@ def _horario_to_dict(h: HorarioMedico) -> dict:
     }
 
 
+def _clinica_to_dict(c: Clinica) -> dict:
+    return {
+        "clinical_id": c.ClinicalID,
+        "nombre": c.Nombre,
+        "ruc": c.RUC,
+        "direccion": c.Direccion,
+        "telefono": c.Telefono,
+        "email": c.Email,
+        "plan_suscripcion": c.PlanSuscripcion,
+        "activo": c.Activo,
+    }
+
+
+class ClinicaService:
+    def __init__(self, db: Session):
+        self.db = db
+
+    def list(self, activo: bool | None = None) -> list[dict]:
+        query = self.db.query(Clinica)
+        if activo is not None:
+            query = query.filter(Clinica.Activo == activo)
+        return [_clinica_to_dict(c) for c in query.order_by(Clinica.Nombre).all()]
+
+    def update(self, clinical_id: int, data: ClinicaUpdate) -> dict:
+        item = self.db.query(Clinica).filter(Clinica.ClinicalID == clinical_id).first()
+        if not item:
+            raise NotFoundError("Clinica not found")
+
+        if data.ruc is not None and data.ruc != item.RUC:
+            existing = self.db.query(Clinica).filter(Clinica.RUC == data.ruc).first()
+            if existing:
+                raise ConflictError("Clinic RUC already exists")
+            item.RUC = data.ruc
+        if data.nombre is not None:
+            item.Nombre = data.nombre
+        if data.direccion is not None:
+            item.Direccion = data.direccion
+        if data.telefono is not None:
+            item.Telefono = data.telefono
+        if data.email is not None:
+            item.Email = data.email
+        if data.plan_suscripcion is not None:
+            if data.plan_suscripcion not in {"Basic", "Standard", "Premium"}:
+                raise ConflictError("Invalid subscription plan")
+            item.PlanSuscripcion = data.plan_suscripcion
+        if data.activo is not None:
+            item.Activo = data.activo
+
+        self.db.commit()
+        self.db.refresh(item)
+        return _clinica_to_dict(item)
+
+
 class EspecialidadService:
     def __init__(self, db: Session, uow: UnitOfWork | None = None):
         self.db = db
@@ -150,8 +204,10 @@ class DepartamentoService:
         self.db = db
         self.uow = uow or UnitOfWork(db)
 
-    def list(self, activo: bool | None = None) -> list[dict]:
+    def list(self, activo: bool | None = None, clinical_id: int | None = None) -> list[dict]:
         query = self.db.query(Departamento)
+        if clinical_id is not None:
+            query = query.filter(Departamento.ClinicalID == clinical_id)
         if activo is not None:
             query = query.filter(Departamento.Activo == activo)
         return [_departamento_to_dict(d) for d in query.order_by(Departamento.Nombre).all()]
@@ -200,10 +256,14 @@ class UbicacionService:
         self.db = db
         self.uow = uow or UnitOfWork(db)
 
-    def list(self, departamento_id: int | None = None) -> list[dict]:
+    def list(self, departamento_id: int | None = None, clinical_id: int | None = None) -> list[dict]:
         query = self.db.query(UbicacionFisica)
         if departamento_id is not None:
             query = query.filter(UbicacionFisica.DepartamentoID == departamento_id)
+        if clinical_id is not None:
+            query = query.filter(
+                UbicacionFisica.departamento.has(Departamento.ClinicalID == clinical_id)
+            )
         return [_ubicacion_to_dict(u) for u in query.order_by(UbicacionFisica.Nombre).all()]
 
     def get(self, ubicacion_id: int) -> dict:
@@ -258,8 +318,10 @@ class MedicoService:
             joinedload(Medico.usuario), joinedload(Medico.especialidad), joinedload(Medico.departamento)
         )
 
-    def list(self, skip: int = 0, limit: int = 100, activo: bool | None = None, especialidad_id: int | None = None) -> dict:
+    def list(self, skip: int = 0, limit: int = 100, activo: bool | None = None, especialidad_id: int | None = None, clinical_id: int | None = None) -> dict:
         query = self._query_with_joins()
+        if clinical_id is not None:
+            query = query.filter(Medico.usuario.has(Usuario.ClinicalID == clinical_id))
         if activo is not None:
             query = query.filter(Medico.Activo == activo)
         if especialidad_id is not None:
@@ -268,14 +330,17 @@ class MedicoService:
         items = [item for item in query.order_by(Medico.MedicoID.desc()).offset(skip).limit(limit).all()]
         return {"items": [_medico_to_dict(m) for m in items], "total": total}
 
-    def search(self, q: str, skip: int = 0, limit: int = 100) -> dict:
+    def search(self, q: str, skip: int = 0, limit: int = 100, clinical_id: int | None = None) -> dict:
         pattern = f"%{q}%"
         query = self._query_with_joins().filter(
             Usuario.Nombre.ilike(pattern)
             | Usuario.Apellido.ilike(pattern)
             | Usuario.DNI.ilike(pattern)
             | Medico.NumeroColegiatura.ilike(pattern)
-        ).order_by(Medico.MedicoID.desc())
+        )
+        if clinical_id is not None:
+            query = query.filter(Medico.usuario.has(Usuario.ClinicalID == clinical_id))
+        query = query.order_by(Medico.MedicoID.desc())
         total = query.count()
         items = query.offset(skip).limit(limit).all()
         return {"items": [_medico_to_dict(m) for m in items], "total": total}
@@ -358,8 +423,10 @@ class EnfermeroService:
             joinedload(Enfermero.usuario), joinedload(Enfermero.departamento)
         )
 
-    def list(self, skip: int = 0, limit: int = 100, activo: bool | None = None) -> dict:
+    def list(self, skip: int = 0, limit: int = 100, activo: bool | None = None, clinical_id: int | None = None) -> dict:
         query = self._query_with_joins()
+        if clinical_id is not None:
+            query = query.filter(Enfermero.usuario.has(Usuario.ClinicalID == clinical_id))
         if activo is not None:
             query = query.filter(Enfermero.Activo == activo)
         query = query.order_by(Enfermero.EnfermeroID.desc())
@@ -367,14 +434,17 @@ class EnfermeroService:
         items = query.offset(skip).limit(limit).all()
         return {"items": [_enfermero_to_dict(e) for e in items], "total": total}
 
-    def search(self, q: str, skip: int = 0, limit: int = 100) -> dict:
+    def search(self, q: str, skip: int = 0, limit: int = 100, clinical_id: int | None = None) -> dict:
         pattern = f"%{q}%"
         query = self._query_with_joins().filter(
             Usuario.Nombre.ilike(pattern)
             | Usuario.Apellido.ilike(pattern)
             | Usuario.DNI.ilike(pattern)
             | Enfermero.NumeroLicencia.ilike(pattern)
-        ).order_by(Enfermero.EnfermeroID.desc())
+        )
+        if clinical_id is not None:
+            query = query.filter(Enfermero.usuario.has(Usuario.ClinicalID == clinical_id))
+        query = query.order_by(Enfermero.EnfermeroID.desc())
         total = query.count()
         items = query.offset(skip).limit(limit).all()
         return {"items": [_enfermero_to_dict(e) for e in items], "total": total}

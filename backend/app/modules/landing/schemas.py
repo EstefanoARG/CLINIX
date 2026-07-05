@@ -66,9 +66,19 @@ class LandingContactCreate(BaseModel):
     phone: str = Field(..., min_length=6, max_length=30)
     contact_schedule: str | None = Field(default=None, max_length=120)
     implementation_area: str = Field(..., min_length=2, max_length=160)
+    clinic_name: str = Field(..., min_length=2, max_length=150)
+    clinic_ruc: str = Field(..., min_length=8, max_length=20)
+    clinic_address: str = Field(..., min_length=5, max_length=250)
+    selected_plan: str = Field(..., min_length=2, max_length=50)
+    cardholder_name: str = Field(..., min_length=2, max_length=120)
+    card_number: str = Field(..., min_length=12, max_length=19)
+    card_expiry: str = Field(..., min_length=4, max_length=7)
+    card_cvv: str = Field(..., min_length=3, max_length=4)
     accepts_marketing: bool = True
 
 
 class LandingContactResponse(BaseModel):
     lead_id: int
     message: str
+    admin_email: str
+    demo_email: str

@@ -10,6 +10,14 @@ interface FormErrors {
   email?: string;
   phone?: string;
   implementationArea?: string;
+  clinicName?: string;
+  clinicRuc?: string;
+  clinicAddress?: string;
+  selectedPlan?: string;
+  cardholderName?: string;
+  cardNumber?: string;
+  cardExpiry?: string;
+  cardCvv?: string;
 }
 
 const initialForm: LandingContactPayload = {
@@ -19,6 +27,14 @@ const initialForm: LandingContactPayload = {
   phone: '',
   contactSchedule: '',
   implementationArea: '',
+  clinicName: '',
+  clinicRuc: '',
+  clinicAddress: '',
+  selectedPlan: 'starter',
+  cardholderName: '',
+  cardNumber: '',
+  cardExpiry: '',
+  cardCvv: '',
   acceptsMarketing: true,
 };
 
@@ -41,6 +57,14 @@ export function useContactForm() {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) errs.email = 'Correo inválido';
     if (!/^(\+51\s?)?\d{9}$/.test(form.phone.trim())) errs.phone = 'Ingrese un número válido (ej: +51 999888777)';
     if (!form.implementationArea) errs.implementationArea = 'Selecciona una opción';
+    if (form.clinicName.trim().length < 2) errs.clinicName = 'Ingresa el nombre de la clinica';
+    if (!/^\d{8,20}$/.test(form.clinicRuc.trim())) errs.clinicRuc = 'Ingresa un RUC valido';
+    if (form.clinicAddress.trim().length < 5) errs.clinicAddress = 'Ingresa la direccion';
+    if (!form.selectedPlan) errs.selectedPlan = 'Selecciona un plan';
+    if (form.cardholderName.trim().length < 2) errs.cardholderName = 'Ingresa el titular';
+    if (form.cardNumber.replace(/\D/g, '').length < 12) errs.cardNumber = 'Tarjeta invalida para demo';
+    if (!/^(0[1-9]|1[0-2])\/?\d{2,4}$/.test(form.cardExpiry.trim())) errs.cardExpiry = 'Usa MM/AA';
+    if (!/^\d{3,4}$/.test(form.cardCvv.trim())) errs.cardCvv = 'CVV invalido';
     setErrors(errs);
     return Object.keys(errs).length === 0;
   }, [form]);

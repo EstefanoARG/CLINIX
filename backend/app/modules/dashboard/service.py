@@ -15,6 +15,7 @@ from app.models import (
     Paciente,
     ReservaWeb,
     Usuario,
+    Departamento,
 )
 from app.modules.dashboard.schemas import (
     ActividadReciente,
@@ -70,35 +71,44 @@ class DashboardService:
     def _percent(parte: int, total: int) -> float:
         return round((parte / total) * 100, 1) if total else 0.0
 
-    def get_metricas(self, periodo: str = "hoy") -> DashboardMetricas:
+    def get_metricas(self, periodo: str = "hoy", clinical_id: int | None = None) -> DashboardMetricas:
         desde, hasta = self._get_date_range(periodo)
         inicio, fin = self._datetime_bounds(desde, hasta)
 
         total_doctores = (
             self.db.query(func.count(Medico.MedicoID))
             .filter(Medico.Activo == True)
+            .filter(Medico.usuario.has(Usuario.ClinicalID == clinical_id) if clinical_id is not None else True)
             .scalar()
             or 0
         )
         total_enfermeros = (
             self.db.query(func.count(Enfermero.EnfermeroID))
             .filter(Enfermero.Activo == True)
+            .filter(Enfermero.usuario.has(Usuario.ClinicalID == clinical_id) if clinical_id is not None else True)
             .scalar()
             or 0
         )
         total_pacientes = (
             self.db.query(func.count(Paciente.PacienteID))
             .filter(Paciente.Activo == True)
+            .filter(Paciente.ClinicalID == clinical_id if clinical_id is not None else True)
             .scalar()
             or 0
         )
 
-        habitaciones = self.db.query(Habitacion.Estado).all()
+        habitaciones_query = self.db.query(Habitacion.Estado)
+        if clinical_id is not None:
+            habitaciones_query = habitaciones_query.filter(
+                Habitacion.departamento.has(Departamento.ClinicalID == clinical_id)
+            )
+        habitaciones = habitaciones_query.all()
         estados_habitacion = Counter(estado for (estado,) in habitaciones)
 
         citas_periodo = (
             self.db.query(Cita)
             .filter(Cita.FechaHora >= inicio, Cita.FechaHora < fin)
+            .filter(Cita.paciente.has(Paciente.ClinicalID == clinical_id) if clinical_id is not None else True)
             .all()
         )
         estados_citas = Counter(cita.EstadoCita for cita in citas_periodo)
@@ -113,6 +123,7 @@ class DashboardService:
         reservas_periodo = (
             self.db.query(ReservaWeb)
             .filter(ReservaWeb.FechaSolicitud >= inicio, ReservaWeb.FechaSolicitud < fin)
+            .filter(ReservaWeb.paciente.has(Paciente.ClinicalID == clinical_id) if clinical_id is not None else True)
             .all()
         )
         estados_reservas = Counter(reserva.Estado for reserva in reservas_periodo)
@@ -120,12 +131,14 @@ class DashboardService:
         admisiones_activas = (
             self.db.query(func.count(Admision.AdmisionID))
             .filter(Admision.Estado == "Activa")
+            .filter(Admision.paciente.has(Paciente.ClinicalID == clinical_id) if clinical_id is not None else True)
             .scalar()
             or 0
         )
         reservas_pendientes = (
             self.db.query(func.count(ReservaWeb.ReservaID))
             .filter(ReservaWeb.Estado == "Pendiente")
+            .filter(ReservaWeb.paciente.has(Paciente.ClinicalID == clinical_id) if clinical_id is not None else True)
             .scalar()
             or 0
         )
@@ -135,6 +148,7 @@ class DashboardService:
                 Paciente.FechaRegistro >= inicio,
                 Paciente.FechaRegistro < fin,
                 Paciente.Activo == True,
+                Paciente.ClinicalID == clinical_id if clinical_id is not None else True,
             )
             .scalar()
             or 0
@@ -183,7 +197,7 @@ class DashboardService:
             else 0,
         )
 
-    def get_graficos(self, periodo: str = "hoy") -> DashboardGraficos:
+    def get_graficos(self, periodo: str = "hoy", clinical_id: int | None = None) -> DashboardGraficos:
         desde, hasta = self._get_date_range(periodo)
         inicio, fin = self._datetime_bounds(desde, hasta)
         tendencia_desde, tendencia_hasta = self._get_chart_range(periodo)
@@ -194,6 +208,7 @@ class DashboardService:
         citas_tendencia = (
             self.db.query(Cita)
             .filter(Cita.FechaHora >= tendencia_inicio, Cita.FechaHora < tendencia_fin)
+            .filter(Cita.paciente.has(Paciente.ClinicalID == clinical_id) if clinical_id is not None else True)
             .all()
         )
         reservas_tendencia = (
@@ -202,6 +217,7 @@ class DashboardService:
                 ReservaWeb.FechaSolicitud >= tendencia_inicio,
                 ReservaWeb.FechaSolicitud < tendencia_fin,
             )
+            .filter(ReservaWeb.paciente.has(Paciente.ClinicalID == clinical_id) if clinical_id is not None else True)
             .all()
         )
 
@@ -235,6 +251,7 @@ class DashboardService:
             self.db.query(Cita)
             .options(joinedload(Cita.especialidad))
             .filter(Cita.FechaHora >= inicio, Cita.FechaHora < fin)
+            .filter(Cita.paciente.has(Paciente.ClinicalID == clinical_id) if clinical_id is not None else True)
             .all()
         )
         reservas_periodo = (
@@ -244,14 +261,18 @@ class DashboardService:
                 ReservaWeb.FechaHoraDeseada >= inicio,
                 ReservaWeb.FechaHoraDeseada < fin,
             )
+            .filter(ReservaWeb.paciente.has(Paciente.ClinicalID == clinical_id) if clinical_id is not None else True)
             .all()
         )
 
         estados_citas = Counter(cita.EstadoCita for cita in citas_periodo)
         estados_reservas = Counter(reserva.Estado for reserva in reservas_periodo)
-        estados_habitaciones = Counter(
-            estado for (estado,) in self.db.query(Habitacion.Estado).all()
-        )
+        habitaciones_query = self.db.query(Habitacion.Estado)
+        if clinical_id is not None:
+            habitaciones_query = habitaciones_query.filter(
+                Habitacion.departamento.has(Departamento.ClinicalID == clinical_id)
+            )
+        estados_habitaciones = Counter(estado for (estado,) in habitaciones_query.all())
 
         demanda: dict[str, dict[str, int]] = defaultdict(
             lambda: {"citas": 0, "reservas": 0}
@@ -302,13 +323,14 @@ class DashboardService:
             demanda_especialidades=demanda_especialidades,
         )
 
-    def get_actividades(self, limite: int = 10) -> list[ActividadReciente]:
+    def get_actividades(self, limite: int = 10, clinical_id: int | None = None) -> list[ActividadReciente]:
         actividades: list[ActividadReciente] = []
 
         admisiones = (
             self.db.query(Admision)
             .options(joinedload(Admision.paciente))
             .filter(Admision.Estado == "Activa")
+            .filter(Admision.paciente.has(Paciente.ClinicalID == clinical_id) if clinical_id is not None else True)
             .order_by(Admision.FechaIngreso.desc())
             .limit(5)
             .all()
@@ -336,6 +358,7 @@ class DashboardService:
                 joinedload(Cita.medico).joinedload(Medico.usuario),
             )
             .filter(Cita.FechaHora >= datetime.combine(date.today(), time.min))
+            .filter(Cita.paciente.has(Paciente.ClinicalID == clinical_id) if clinical_id is not None else True)
             .order_by(Cita.FechaHora)
             .limit(5)
             .all()
@@ -363,6 +386,7 @@ class DashboardService:
             self.db.query(Admision)
             .options(joinedload(Admision.paciente))
             .filter(Admision.Estado == "Alta")
+            .filter(Admision.paciente.has(Paciente.ClinicalID == clinical_id) if clinical_id is not None else True)
             .order_by(Admision.FechaAlta.desc())
             .limit(5)
             .all()
@@ -386,7 +410,7 @@ class DashboardService:
         actividades.sort(key=lambda item: item.fecha, reverse=True)
         return actividades[:limite]
 
-    def get_doctores_hoy(self, periodo: str = "hoy") -> list[DoctorHoyItem]:
+    def get_doctores_hoy(self, periodo: str = "hoy", clinical_id: int | None = None) -> list[DoctorHoyItem]:
         desde, hasta = self._get_date_range(periodo)
         inicio, fin = self._datetime_bounds(desde, hasta)
         doctores = (
@@ -398,6 +422,7 @@ class DashboardService:
             )
             .join(Usuario)
             .filter(Medico.Activo == True, Usuario.Activo == True)
+            .filter(Usuario.ClinicalID == clinical_id if clinical_id is not None else True)
             .all()
         )
 
@@ -435,7 +460,7 @@ class DashboardService:
             reverse=True,
         )[:10]
 
-    def get_pacientes_nuevos(self, periodo: str = "hoy") -> list[PacienteNuevoItem]:
+    def get_pacientes_nuevos(self, periodo: str = "hoy", clinical_id: int | None = None) -> list[PacienteNuevoItem]:
         desde, hasta = self._get_date_range(periodo)
         inicio, fin = self._datetime_bounds(desde, hasta)
         pacientes = (
@@ -445,6 +470,7 @@ class DashboardService:
                 Paciente.FechaRegistro >= inicio,
                 Paciente.FechaRegistro < fin,
                 Paciente.Activo == True,
+                Paciente.ClinicalID == clinical_id if clinical_id is not None else True,
             )
             .order_by(Paciente.FechaRegistro.desc())
             .limit(20)
@@ -466,18 +492,18 @@ class DashboardService:
             for paciente in pacientes
         ]
 
-    def get_dashboard(self, periodo: str = "hoy") -> DashboardResponse:
+    def get_dashboard(self, periodo: str = "hoy", clinical_id: int | None = None) -> DashboardResponse:
         desde, hasta = self._get_date_range(periodo)
         tendencia_desde, tendencia_hasta = self._get_chart_range(periodo)
-        metricas = self.get_metricas(periodo)
+        metricas = self.get_metricas(periodo, clinical_id=clinical_id)
         return DashboardResponse(
             metricas=metricas,
             indicadores=self.get_indicadores(metricas),
-            graficos=self.get_graficos(periodo),
-            actividades=self.get_actividades(),
+            graficos=self.get_graficos(periodo, clinical_id=clinical_id),
+            actividades=self.get_actividades(clinical_id=clinical_id),
             tablas=DashboardTablas(
-                doctores_hoy=self.get_doctores_hoy(periodo),
-                pacientes_nuevos=self.get_pacientes_nuevos(periodo),
+                doctores_hoy=self.get_doctores_hoy(periodo, clinical_id=clinical_id),
+                pacientes_nuevos=self.get_pacientes_nuevos(periodo, clinical_id=clinical_id),
             ),
             periodo_desde=desde.isoformat(),
             periodo_hasta=hasta.isoformat(),

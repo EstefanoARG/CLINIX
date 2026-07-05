@@ -2,6 +2,29 @@ from datetime import time, datetime
 from pydantic import BaseModel, ConfigDict, Field
 
 
+class ClinicaResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    clinical_id: int
+    nombre: str
+    ruc: str
+    direccion: str
+    telefono: str
+    email: str
+    plan_suscripcion: str
+    activo: bool
+
+
+class ClinicaUpdate(BaseModel):
+    nombre: str | None = Field(default=None, min_length=2, max_length=150)
+    ruc: str | None = Field(default=None, min_length=8, max_length=20)
+    direccion: str | None = Field(default=None, min_length=5, max_length=250)
+    telefono: str | None = Field(default=None, min_length=6, max_length=20)
+    email: str | None = Field(default=None, min_length=5, max_length=100)
+    plan_suscripcion: str | None = Field(default=None, max_length=50)
+    activo: bool | None = None
+
+
 class EspecialidadCreate(BaseModel):
     nombre_especialidad: str = Field(..., min_length=2, max_length=100)
     descripcion: str | None = None

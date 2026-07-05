@@ -1,7 +1,8 @@
 from fastapi import APIRouter, Query
 
-from app.core.dependencies import DbSession, require_role
+from app.core.dependencies import ClinicalScope, DbSession, require_role
 from app.modules.personal.schemas import (
+    ClinicaResponse, ClinicaUpdate,
     EspecialidadCreate, EspecialidadUpdate, EspecialidadResponse,
     DepartamentoCreate, DepartamentoUpdate, DepartamentoResponse,
     UbicacionFisicaCreate, UbicacionFisicaUpdate, UbicacionFisicaResponse,
@@ -10,12 +11,23 @@ from app.modules.personal.schemas import (
     HorarioMedicoCreate, HorarioMedicoUpdate, HorarioMedicoResponse,
 )
 from app.modules.personal.service import (
+    ClinicaService,
     EspecialidadService, DepartamentoService, UbicacionService,
     MedicoService, EnfermeroService, HorarioMedicoService,
 )
 
 router = APIRouter(prefix="/api/v1", tags=["Personal"])
 AdminOrMedico = require_role(["Administrador", "Médico", "Recepcionista", "Enfermero"])
+
+@router.get("/clinicas", response_model=list[ClinicaResponse])
+def list_clinicas(db: DbSession, _ = require_role(["SuperAdmin"]), activo: bool | None = None):
+    return ClinicaService(db).list(activo=activo)
+
+
+@router.put("/clinicas/{clinical_id}", response_model=ClinicaResponse)
+def update_clinica(clinical_id: int, data: ClinicaUpdate, db: DbSession, _ = require_role(["SuperAdmin"])):
+    return ClinicaService(db).update(clinical_id, data)
+
 
 # --- Especialidades ---
 
@@ -42,15 +54,16 @@ def delete_especialidad(especialidad_id: int, db: DbSession, _ = require_role(["
 # --- Departamentos ---
 
 @router.get("/departamentos", response_model=list[DepartamentoResponse])
-def list_departamentos(db: DbSession, _ = AdminOrMedico, activo: bool | None = None):
-    return DepartamentoService(db).list(activo=activo)
+def list_departamentos(db: DbSession, clinical_id: ClinicalScope, _ = AdminOrMedico, activo: bool | None = None):
+    return DepartamentoService(db).list(activo=activo, clinical_id=clinical_id)
 
 @router.get("/departamentos/{departamento_id}", response_model=DepartamentoResponse)
 def get_departamento(departamento_id: int, db: DbSession, _ = AdminOrMedico):
     return DepartamentoService(db).get(departamento_id)
 
 @router.post("/departamentos", response_model=DepartamentoResponse, status_code=201)
-def create_departamento(data: DepartamentoCreate, db: DbSession, _ = require_role(["Administrador"])):
+def create_departamento(data: DepartamentoCreate, db: DbSession, clinical_id: ClinicalScope, _ = require_role(["Administrador"])):
+    data.clinical_id = clinical_id
     return DepartamentoService(db).create(data)
 
 @router.put("/departamentos/{departamento_id}", response_model=DepartamentoResponse)
@@ -64,8 +77,8 @@ def delete_departamento(departamento_id: int, db: DbSession, _ = require_role(["
 # --- Ubicaciones Físicas ---
 
 @router.get("/ubicaciones", response_model=list[UbicacionFisicaResponse])
-def list_ubicaciones(db: DbSession, _ = AdminOrMedico, departamento_id: int | None = None):
-    return UbicacionService(db).list(departamento_id=departamento_id)
+def list_ubicaciones(db: DbSession, clinical_id: ClinicalScope, _ = AdminOrMedico, departamento_id: int | None = None):
+    return UbicacionService(db).list(departamento_id=departamento_id, clinical_id=clinical_id)
 
 @router.get("/ubicaciones/{ubicacion_id}", response_model=UbicacionFisicaResponse)
 def get_ubicacion(ubicacion_id: int, db: DbSession, _ = AdminOrMedico):
@@ -105,30 +118,33 @@ def list_medicos_publico(
 @router.get("/medicos", response_model=dict)
 def list_medicos(
     db: DbSession,
+    clinical_id: ClinicalScope,
     _ = AdminOrMedico,
     skip: int = Query(0, ge=0),
     limit: int = Query(100, ge=1, le=500),
     activo: bool | None = None,
     especialidad_id: int | None = None,
 ):
-    return MedicoService(db).list(skip=skip, limit=limit, activo=activo, especialidad_id=especialidad_id)
+    return MedicoService(db).list(skip=skip, limit=limit, activo=activo, especialidad_id=especialidad_id, clinical_id=clinical_id)
 
 @router.get("/medicos/buscar", response_model=dict)
 def search_medicos(
     db: DbSession,
+    clinical_id: ClinicalScope,
     _ = AdminOrMedico,
     q: str = Query(..., min_length=1),
     skip: int = Query(0, ge=0),
     limit: int = Query(100, ge=1, le=500),
 ):
-    return MedicoService(db).search(q, skip=skip, limit=limit)
+    return MedicoService(db).search(q, skip=skip, limit=limit, clinical_id=clinical_id)
 
 @router.get("/medicos/{medico_id}", response_model=MedicoResponse)
 def get_medico(medico_id: int, db: DbSession, _ = AdminOrMedico):
     return MedicoService(db).get(medico_id)
 
 @router.post("/medicos", response_model=MedicoResponse, status_code=201)
-def create_medico(data: MedicoCreate, db: DbSession, _ = require_role(["Administrador"])):
+def create_medico(data: MedicoCreate, db: DbSession, clinical_id: ClinicalScope, _ = require_role(["Administrador"])):
+    data.clinical_id = clinical_id
     return MedicoService(db).create(data)
 
 @router.put("/medicos/{medico_id}", response_model=MedicoResponse)
@@ -144,29 +160,32 @@ def delete_medico(medico_id: int, db: DbSession, _ = require_role(["Administrado
 @router.get("/enfermeros", response_model=dict)
 def list_enfermeros(
     db: DbSession,
+    clinical_id: ClinicalScope,
     _ = AdminOrMedico,
     skip: int = Query(0, ge=0),
     limit: int = Query(100, ge=1, le=500),
     activo: bool | None = None,
 ):
-    return EnfermeroService(db).list(skip=skip, limit=limit, activo=activo)
+    return EnfermeroService(db).list(skip=skip, limit=limit, activo=activo, clinical_id=clinical_id)
 
 @router.get("/enfermeros/buscar", response_model=dict)
 def search_enfermeros(
     db: DbSession,
+    clinical_id: ClinicalScope,
     _ = AdminOrMedico,
     q: str = Query(..., min_length=1),
     skip: int = Query(0, ge=0),
     limit: int = Query(100, ge=1, le=500),
 ):
-    return EnfermeroService(db).search(q, skip=skip, limit=limit)
+    return EnfermeroService(db).search(q, skip=skip, limit=limit, clinical_id=clinical_id)
 
 @router.get("/enfermeros/{enfermero_id}", response_model=EnfermeroResponse)
 def get_enfermero(enfermero_id: int, db: DbSession, _ = AdminOrMedico):
     return EnfermeroService(db).get(enfermero_id)
 
 @router.post("/enfermeros", response_model=EnfermeroResponse, status_code=201)
-def create_enfermero(data: EnfermeroCreate, db: DbSession, _ = require_role(["Administrador"])):
+def create_enfermero(data: EnfermeroCreate, db: DbSession, clinical_id: ClinicalScope, _ = require_role(["Administrador"])):
+    data.clinical_id = clinical_id
     return EnfermeroService(db).create(data)
 
 @router.put("/enfermeros/{enfermero_id}", response_model=EnfermeroResponse)

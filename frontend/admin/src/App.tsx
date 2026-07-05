@@ -9,6 +9,7 @@ import LoginPage from './pages/auth/LoginPage';
 import ForgotPasswordPage from './pages/auth/ForgotPasswordPage';
 import ResetPasswordPage from './pages/auth/ResetPasswordPage';
 import DashboardPage from './pages/dashboard/DashboardPage';
+import ClinicasPage from './pages/clinicas/ClinicasPage';
 import BandejaRecepcion from './pages/recepcion/BandejaRecepcion';
 import PanelCuartos from './pages/habitaciones/PanelCuartos';
 import AdmisionCitas from './pages/citas/AdmisionCitas';
@@ -28,6 +29,7 @@ import { useAuth } from './store/AuthContext';
 
 function RoleHome() {
   const { user } = useAuth();
+  if (user?.role === 'SuperAdmin') return <Navigate to="/clinicas" replace />;
   if (user?.role === 'Médico') return <Navigate to="/panel/doctor" replace />;
   if (user?.role === 'Enfermero') return <Navigate to="/panel/enfermeria" replace />;
   if (user?.role === 'Recepcionista') return <Navigate to="/bandeja" replace />;
@@ -43,6 +45,7 @@ function AppRoutes() {
       <Route element={<PrivateRoute />}>
         <Route path="/" element={<RoleHome />} />
         <Route element={<AdminLayout />}>
+          <Route path="/clinicas" element={<ClinicasPage />} />
           <Route path="/dashboard" element={<DashboardPage />} />
           <Route path="/bandeja" element={<BandejaRecepcion />} />
           <Route path="/habitaciones" element={<PanelCuartos />} />

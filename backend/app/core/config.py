@@ -19,6 +19,7 @@ class Settings(BaseSettings):
     SMTP_FROM: str = "noreply@clinix.com"
     SMTP_TLS: bool = True
     FRONTEND_URL: str = "http://localhost:3000"
+    ADMIN_FRONTEND_URL: str = "http://localhost:5175"
 
     UPLOAD_DIR: str = "uploads"
 

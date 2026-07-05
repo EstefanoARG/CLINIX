@@ -2,7 +2,7 @@ from datetime import date
 from fastapi import APIRouter, Depends, Query, HTTPException
 from sqlalchemy import text
 
-from app.core.dependencies import DbSession, require_role, get_current_paciente
+from app.core.dependencies import ClinicalScope, DbSession, require_role, get_current_paciente
 from app.modules.citas.schemas import (
     ReservaWebCreate, ReservaWebUpdate, ReservaWebResponse,
     CitaCreate, CitaUpdate, CitaResponse,
@@ -24,21 +24,23 @@ def create_reserva_publica(data: ReservaWebCreate, db: DbSession):
 @router.get("/reservas/pendientes", response_model=dict)
 def list_reservas_pendientes(
     db: DbSession,
+    clinical_id: ClinicalScope,
     _ = AdminOrMedico,
     skip: int = Query(0, ge=0),
     limit: int = Query(100, ge=1, le=500),
 ):
-    return ReservaService(db).list(skip=skip, limit=limit, estado="Pendiente")
+    return ReservaService(db).list(skip=skip, limit=limit, estado="Pendiente", clinical_id=clinical_id)
 
 @router.get("/reservas", response_model=dict)
 def list_reservas(
     db: DbSession,
+    clinical_id: ClinicalScope,
     _ = AdminOrMedico,
     skip: int = Query(0, ge=0),
     limit: int = Query(100, ge=1, le=500),
     estado: str | None = None,
 ):
-    return ReservaService(db).list(skip=skip, limit=limit, estado=estado)
+    return ReservaService(db).list(skip=skip, limit=limit, estado=estado, clinical_id=clinical_id)
 
 @router.get("/reservas/{reserva_id}", response_model=ReservaWebResponse)
 def get_reserva(reserva_id: int, db: DbSession, _ = AdminOrMedico):
@@ -80,6 +82,7 @@ def rechazar_reserva(
 @router.get("/citas", response_model=dict)
 def list_citas(
     db: DbSession,
+    clinical_id: ClinicalScope,
     _ = AdminOrMedico,
     skip: int = Query(0, ge=0),
     limit: int = Query(100, ge=1, le=500),
@@ -93,6 +96,7 @@ def list_citas(
         skip=skip, limit=limit, estado=estado,
         medico_id=medico_id, paciente_id=paciente_id,
         fecha_desde=fecha_desde, fecha_hasta=fecha_hasta,
+        clinical_id=clinical_id,
     )
 
 @router.get("/citas/{cita_id}", response_model=CitaResponse)

@@ -12,6 +12,10 @@ api.interceptors.request.use((config) => {
   if (token) {
     config.headers.Authorization = `Bearer ${token}`;
   }
+  const selectedClinicId = sessionStorage.getItem('selected_clinic_id');
+  if (selectedClinicId) {
+    config.headers['X-Clinical-ID'] = selectedClinicId;
+  }
   return config;
 });
 

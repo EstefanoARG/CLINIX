@@ -1,4 +1,5 @@
 import { useNavigate, useLocation } from 'react-router-dom';
+import { useEffect, useState } from 'react';
 import {
   Drawer, List, ListItemButton, ListItemIcon, ListItemText, Toolbar, Box, Divider,
 } from '@mui/material';
@@ -28,6 +29,7 @@ interface MenuItem {
 }
 
 const menuItems: MenuItem[] = [
+  { label: 'Clinicas', path: '/clinicas', icon: <BusinessIcon />, roles: ['SuperAdmin'] },
   { label: 'Dashboard', path: '/dashboard', icon: <DashboardIcon />, roles: ['Administrador'] },
   { label: 'Bandeja Recepción', path: '/bandeja', icon: <InboxIcon />, roles: ['Administrador', 'Recepcionista'] },
   { label: 'Doctores', path: '/doctores', icon: <PeopleIcon />, roles: ['Administrador'] },
@@ -50,6 +52,13 @@ interface SidebarProps {
 export default function Sidebar({ role }: SidebarProps) {
   const navigate = useNavigate();
   const location = useLocation();
+  const [hasSelectedClinic, setHasSelectedClinic] = useState(() => Boolean(sessionStorage.getItem('selected_clinic_id')));
+
+  useEffect(() => {
+    const updateSelectedClinic = () => setHasSelectedClinic(Boolean(sessionStorage.getItem('selected_clinic_id')));
+    window.addEventListener('clinix:selected-clinic-change', updateSelectedClinic);
+    return () => window.removeEventListener('clinix:selected-clinic-change', updateSelectedClinic);
+  }, []);
 
   return (
     <Drawer
@@ -67,7 +76,10 @@ export default function Sidebar({ role }: SidebarProps) {
       <Box sx={{ overflow: 'auto', py: 1 }}>
         <List>
           {menuItems
-            .filter((item) => !item.roles || (role && item.roles.includes(role)))
+            .filter((item) => {
+              if (role === 'SuperAdmin') return hasSelectedClinic || item.path === '/clinicas';
+              return !item.roles || (role && item.roles.includes(role));
+            })
             .map((item) => {
               const isActive = location.pathname.startsWith(item.path);
               return (

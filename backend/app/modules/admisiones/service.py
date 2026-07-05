@@ -8,7 +8,7 @@ from app.core.audit import registrar_auditoria
 from app.core.email_sender import send_admission_notification
 from app.core.events import PacienteAdmitido, AltaMedica, publish
 from app.models import (
-    Habitacion, Admision, Paciente, Medico, Enfermero, Usuario,
+    Habitacion, Admision, Paciente, Medico, Enfermero, Usuario, Departamento,
 )
 from app.modules.admisiones.schemas import (
     HabitacionCreate, HabitacionUpdate,
@@ -71,8 +71,10 @@ class HabitacionService:
         self.uow = uow or UnitOfWork(db)
 
     def list(self, departamento_id: int | None = None, estado: str | None = None,
-             tipo: str | None = None) -> list[dict]:
+             tipo: str | None = None, clinical_id: int | None = None) -> list[dict]:
         query = self.db.query(Habitacion).options(joinedload(Habitacion.departamento))
+        if clinical_id is not None:
+            query = query.filter(Habitacion.departamento.has(Departamento.ClinicalID == clinical_id))
         if departamento_id is not None:
             query = query.filter(Habitacion.DepartamentoID == departamento_id)
         if estado is not None:
@@ -194,13 +196,16 @@ class AdmisionService:
         return [_admision_to_dict(a) for a in items]
 
     def list(self, skip: int = 0, limit: int = 100, estado: str | None = None,
-             paciente_id: int | None = None, medico_id: int | None = None) -> dict:
+             paciente_id: int | None = None, medico_id: int | None = None,
+             clinical_id: int | None = None) -> dict:
         query = self.db.query(Admision).options(
             joinedload(Admision.paciente),
             joinedload(Admision.medico).joinedload(Medico.usuario),
             joinedload(Admision.enfermero).joinedload(Enfermero.usuario),
             joinedload(Admision.habitacion).joinedload(Habitacion.departamento),
         )
+        if clinical_id is not None:
+            query = query.filter(Admision.paciente.has(Paciente.ClinicalID == clinical_id))
         if estado:
             query = query.filter(Admision.Estado == estado)
         if paciente_id:

@@ -19,7 +19,13 @@ import {
 import { Menu as MenuIcon, X, ChevronDown } from 'lucide-react';
 import { motion } from 'framer-motion';
 
-const navLinks = [
+interface NavLinkItem {
+  label: string;
+  href: string;
+  children?: { label: string; desc: string; href?: string }[];
+}
+
+const navLinks: NavLinkItem[] = [
   { label: 'Producto', href: '#' },
   { label: 'Precios', href: '#pricing' },
   { label: 'Preguntas frecuentes', href: '#faq' },

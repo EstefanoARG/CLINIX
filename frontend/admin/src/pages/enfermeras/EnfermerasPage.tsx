@@ -63,7 +63,6 @@ export default function EnfermerasPage() {
       } else {
         await api.post('/enfermeros', {
           ...form,
-          clinical_id: 1,
           ubicacion_id: form.ubicacion_id || null,
         });
       }

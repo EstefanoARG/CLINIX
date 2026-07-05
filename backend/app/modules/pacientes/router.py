@@ -4,7 +4,7 @@ from fastapi.responses import FileResponse
 
 from app.core.exceptions import NotFoundError
 
-from app.core.dependencies import DbSession, require_role, get_current_user
+from app.core.dependencies import ClinicalScope, DbSession, require_role, get_current_user
 from app.modules.pacientes.schemas import (
     PacienteCreate, PacienteUpdate, PacienteResponse, PacienteListResponse,
     HistoriaClinicaCreate, HistoriaClinicaUpdate, HistoriaClinicaResponse,
@@ -20,25 +20,27 @@ AdminOrMedico = require_role(["Administrador", "Médico", "Recepcionista"])
 @router.get("", response_model=PacienteListResponse)
 def list_pacientes(
     db: DbSession,
+    clinical_id: ClinicalScope,
     _ = AdminOrMedico,
     skip: int = Query(0, ge=0),
     limit: int = Query(100, ge=1, le=500),
     activo: bool | None = None,
 ):
     service = PacienteService(db)
-    return service.list(skip=skip, limit=limit, activo=activo)
+    return service.list(skip=skip, limit=limit, activo=activo, clinical_id=clinical_id)
 
 
 @router.get("/buscar", response_model=PacienteListResponse)
 def search_pacientes(
     db: DbSession,
+    clinical_id: ClinicalScope,
     _ = AdminOrMedico,
     q: str = Query(..., min_length=1),
     skip: int = Query(0, ge=0),
     limit: int = Query(100, ge=1, le=500),
 ):
     service = PacienteService(db)
-    return service.search(q, skip=skip, limit=limit)
+    return service.search(q, skip=skip, limit=limit, clinical_id=clinical_id)
 
 
 @router.get("/{paciente_id}", response_model=PacienteResponse)
@@ -48,7 +50,8 @@ def get_paciente(paciente_id: int, db: DbSession, _ = AdminOrMedico):
 
 
 @router.post("", response_model=PacienteResponse, status_code=201)
-def create_paciente(data: PacienteCreate, db: DbSession, _ = AdminOrMedico):
+def create_paciente(data: PacienteCreate, db: DbSession, clinical_id: ClinicalScope, _ = AdminOrMedico):
+    data.clinical_id = clinical_id
     service = PacienteService(db)
     return service.create(data)
 

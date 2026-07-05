@@ -64,7 +64,7 @@ export default function DepartamentosPage() {
         await api.put(`/departamentos/${editItem.departamento_id}`, body);
         setSnackbar({ message: 'Departamento actualizado', severity: 'success' });
       } else {
-        await api.post('/departamentos', { ...body, clinical_id: 1 });
+        await api.post('/departamentos', body);
         setSnackbar({ message: 'Departamento creado', severity: 'success' });
       }
       setModalOpen(false);

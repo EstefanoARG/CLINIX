@@ -71,7 +71,6 @@ export default function DoctoresPage() {
       } else {
         await api.post('/medicos', {
           ...form,
-          clinical_id: 1,
           ubicacion_id: form.ubicacion_id || null,
         });
       }

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from datetime import datetime, date, time, timedelta
+from sqlalchemy import or_
 from sqlalchemy.orm import Session, joinedload
 
 from app.core.audit import registrar_auditoria
@@ -8,7 +9,7 @@ from app.core.exceptions import NotFoundError, ConflictError
 from app.core.events import ReservaCreada, CitaConfirmada, ReservaRechazada, publish
 from app.core.cache import cache
 from app.models import (
-    ReservaWeb, Cita, HorarioMedico, Medico, Paciente, Especialidad,
+    ReservaWeb, Cita, HorarioMedico, Medico, Paciente, Especialidad, Usuario,
 )
 from app.modules.citas.schemas import (
     ReservaWebCreate, ReservaWebUpdate,
@@ -103,12 +104,17 @@ class ReservaService:
         ).all()
         return [_reserva_to_dict(r) for r in items]
 
-    def list(self, skip: int = 0, limit: int = 100, estado: str | None = None) -> dict:
+    def list(self, skip: int = 0, limit: int = 100, estado: str | None = None, clinical_id: int | None = None) -> dict:
         query = self.db.query(ReservaWeb).options(
             joinedload(ReservaWeb.especialidad),
             joinedload(ReservaWeb.medico).joinedload(Medico.usuario),
             joinedload(ReservaWeb.paciente),
         )
+        if clinical_id is not None:
+            query = query.filter(or_(
+                ReservaWeb.paciente.has(Paciente.ClinicalID == clinical_id),
+                ReservaWeb.medico.has(Medico.usuario.has(Usuario.ClinicalID == clinical_id)),
+            ))
         if estado:
             query = query.filter(ReservaWeb.Estado == estado)
         total = query.count()
@@ -312,13 +318,16 @@ class CitaService:
 
     def list(self, skip: int = 0, limit: int = 100, estado: str | None = None,
              medico_id: int | None = None, paciente_id: int | None = None,
-             fecha_desde: date | None = None, fecha_hasta: date | None = None) -> dict:
+             fecha_desde: date | None = None, fecha_hasta: date | None = None,
+             clinical_id: int | None = None) -> dict:
         query = self.db.query(Cita).options(
             joinedload(Cita.paciente),
             joinedload(Cita.medico).joinedload(Medico.usuario),
             joinedload(Cita.especialidad),
             joinedload(Cita.ubicacion),
         )
+        if clinical_id is not None:
+            query = query.filter(Cita.paciente.has(Paciente.ClinicalID == clinical_id))
         if estado:
             query = query.filter(Cita.EstadoCita == estado)
         if medico_id:

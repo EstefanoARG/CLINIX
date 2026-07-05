@@ -115,6 +115,36 @@ def _ensure_minimum_data(db: Session) -> None:
     db.commit()
 
 
+def _ensure_superadmin(db: Session) -> None:
+    role = db.query(Role).filter(Role.NombreRole == "SuperAdmin").first()
+    if not role:
+        role = Role(NombreRole="SuperAdmin")
+        db.add(role)
+        db.flush()
+
+    clinic = db.query(Clinica).order_by(Clinica.ClinicalID).first()
+    if not clinic:
+        return
+
+    user = db.query(Usuario).filter(Usuario.Email == "superadmin@clinix.com").first()
+    if not user:
+        db.add(Usuario(
+            ClinicalID=clinic.ClinicalID,
+            RoleID=role.RoleID,
+            Nombre="Super",
+            Apellido="Admin",
+            DNI="00000000",
+            Email="superadmin@clinix.com",
+            Telefono="+51 900 000 000",
+            PasswordHash=hash_password("superadmin123"),
+        ))
+    else:
+        user.RoleID = role.RoleID
+        user.Activo = True
+        user.PasswordHash = hash_password("superadmin123")
+    db.commit()
+
+
 def _seed_landing_data(db: Session) -> None:
     if db.query(LandingPlan).count() == 0:
         plans = [
@@ -539,5 +569,6 @@ def initialize_seed_data(db: Session, dialect_name: str, demo_seed: bool = True)
 
     _make_demo_passwords_functional(db)
     _ensure_minimum_data(db)
+    _ensure_superadmin(db)
     _seed_cie10_codes(db)
     _seed_landing_data(db)

@@ -137,3 +137,35 @@ def send_password_reset(to: str, token: str, paciente: bool = False) -> bool:
     <p>Saludos,<br>Equipo CLINIX</p>
     """
     return send_email(to, subject, body)
+
+
+def send_clinic_onboarding_credentials(
+    to: str,
+    clinic_name: str,
+    admin_email: str,
+    admin_password: str,
+    demo_email: str,
+    demo_password: str,
+) -> bool:
+    subject = "CLINIX - Credenciales de tu clinica"
+    body = f"""
+    <h2>CLINIX - Tu clinica ya esta lista</h2>
+    <p>Hola,</p>
+    <p>Hemos creado el entorno inicial para <strong>{clinic_name}</strong>.</p>
+    <h3>Usuario administrador</h3>
+    <ul>
+        <li><strong>Email:</strong> {admin_email}</li>
+        <li><strong>Contrasena temporal:</strong> {admin_password}</li>
+    </ul>
+    <h3>Usuario demo con acceso limitado</h3>
+    <ul>
+        <li><strong>Email:</strong> {demo_email}</li>
+        <li><strong>Contrasena temporal:</strong> {demo_password}</li>
+        <li><strong>Rol:</strong> Recepcionista</li>
+    </ul>
+    <p><strong>Panel administrativo:</strong> <a href="{settings.ADMIN_FRONTEND_URL}">{settings.ADMIN_FRONTEND_URL}</a></p>
+    <p><strong>Portal publico:</strong> <a href="{settings.FRONTEND_URL}">{settings.FRONTEND_URL}</a></p>
+    <p>Por seguridad, cambia las contrasenas despues del primer ingreso.</p>
+    <p>Saludos,<br>Equipo CLINIX</p>
+    """
+    return send_email(to, subject, body)

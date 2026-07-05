@@ -38,7 +38,8 @@ INSERT INTO ROLE (NombreRole) VALUES
 ('Administrador'),
 ('Médico'),
 ('Enfermero'),
-('Recepcionista');
+('Recepcionista'),
+('SuperAdmin');
 GO
 
 -- ============================================================================

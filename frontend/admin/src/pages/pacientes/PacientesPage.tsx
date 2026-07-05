@@ -58,7 +58,6 @@ export default function PacientesPage() {
   const save = async () => {
     const payload = {
       ...form,
-      clinical_id: 1,
       fecha_nacimiento: form.fecha_nacimiento || null,
       genero: form.genero || null,
       grupo_sanguineo: form.grupo_sanguineo || null,

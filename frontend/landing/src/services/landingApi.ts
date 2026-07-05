@@ -24,6 +24,14 @@ export async function submitLandingContact(payload: LandingContactPayload) {
     phone: payload.phone,
     contact_schedule: payload.contactSchedule,
     implementation_area: payload.implementationArea,
+    clinic_name: payload.clinicName,
+    clinic_ruc: payload.clinicRuc,
+    clinic_address: payload.clinicAddress,
+    selected_plan: payload.selectedPlan,
+    cardholder_name: payload.cardholderName,
+    card_number: payload.cardNumber,
+    card_expiry: payload.cardExpiry,
+    card_cvv: payload.cardCvv,
     accepts_marketing: payload.acceptsMarketing,
   });
 }

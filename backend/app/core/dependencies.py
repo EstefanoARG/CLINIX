@@ -34,6 +34,20 @@ def get_current_user(
 CurrentUser = Annotated[Usuario, Depends(get_current_user)]
 
 
+def get_clinical_scope(
+    current_user: CurrentUser,
+    x_clinical_id: Annotated[int | None, Header(alias="X-Clinical-ID")] = None,
+) -> int:
+    if current_user.role.NombreRole == "SuperAdmin":
+        if x_clinical_id is None:
+            raise ForbiddenError("SuperAdmin must select a clinic first")
+        return x_clinical_id
+    return current_user.ClinicalID
+
+
+ClinicalScope = Annotated[int, Depends(get_clinical_scope)]
+
+
 def get_current_paciente(
     db: DbSession,
     authorization: Annotated[str | None, Header()] = None,
@@ -52,6 +66,8 @@ def get_current_paciente(
 
 def require_role(allowed_roles: list[str]):
     def role_checker(current_user: CurrentUser) -> Usuario:
+        if current_user.role.NombreRole == "SuperAdmin":
+            return current_user
         if current_user.role.NombreRole not in allowed_roles:
             raise ForbiddenError(f"Role '{current_user.role.NombreRole}' not allowed")
         return current_user

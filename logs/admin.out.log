@@ -1,0 +1,22 @@
+
+  [32m[1mVITE[22m v5.4.21[39m  [2mready in [0m[1m3421[22m[2m[0m ms[22m
+
+  [32m➜[39m  [1mLocal[22m:   [36mhttp://127.0.0.1:[1m5175[22m/[39m
+[2m[32m  ➜[39m[22m[2m  press [22m[1mh + enter[22m[2m to show help[22m
+[2m1:17:00 p. m.[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/layout/Sidebar.tsx[22m
+[2m1:17:00 p. m.[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/layout/Sidebar.tsx[22m
+[2m1:17:31 p. m.[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/pages/clinicas/ClinicasPage.tsx[22m
+[2m1:24:58 p. m.[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/store/AuthContext.tsx, /src/pages/auth/ForgotPasswordPage.tsx, /src/pages/admisiones/AdmisionesPage.tsx, /src/pages/auth/ResetPasswordPage.tsx, /src/pages/paneles/PanelEnfermeriaPage.tsx, /src/pages/habitaciones/PanelCuartos.tsx, /src/pages/paneles/DoctorHistorialPage.tsx, /src/pages/doctores/DoctoresPage.tsx, /src/pages/departamentos/DepartamentosPage.tsx, /src/pages/especialidades/EspecialidadesPage.tsx, /src/pages/ubicaciones/UbicacionesPage.tsx, /src/pages/auditoria/AuditoriaPage.tsx, /src/pages/recepcion/BandejaRecepcion.tsx, /src/pages/clinicas/ClinicasPage.tsx, /src/pages/enfermeras/EnfermerasPage.tsx, /src/pages/dashboard/DashboardPage.tsx, /src/pages/paneles/DoctorPacientesPage.tsx, /src/pages/citas/AdmisionCitas.tsx, /src/pages/pacientes/PacientesPage.tsx, /src/pages/agenda/AgendaPage.tsx, /src/components/ui/EditarCitaModal.tsx, /src/components/ui/RechazarReservaModal.tsx, /src/components/ui/EditarHabitacionModal.tsx, /src/components/ui/ConvertirCitaModal.tsx, /src/pages/agenda/components/CommandPalette.tsx, /src/pages/agenda/components/PatientHistoryPanel.tsx, /src/components/ui/NotificationBell.tsx[22m
+[2m1:24:59 p. m.[22m [36m[1m[vite][22m[39m [33mhmr invalidate [39m[2m/src/store/AuthContext.tsx[22m Could not Fast Refresh ("useAuth" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+[2m1:24:59 p. m.[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/App.tsx, /src/components/auth/PrivateRoute.tsx, /src/components/layout/AdminLayout.tsx, /src/components/layout/DoctorLayout.tsx, /src/pages/auth/LoginPage.tsx, /src/pages/agenda/AgendaPage.tsx, /src/components/layout/AdminHeader.tsx[22m
+[2m1:25:14 p. m.[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/pages/departamentos/DepartamentosPage.tsx[22m
+[2m1:25:19 p. m.[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/pages/doctores/DoctoresPage.tsx[22m
+[2m1:25:24 p. m.[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/pages/enfermeras/EnfermerasPage.tsx[22m
+[2m1:25:29 p. m.[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/pages/pacientes/PacientesPage.tsx[22m
+[2m1:26:00 p. m.[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/pages/clinicas/ClinicasPage.tsx[22m
+[2m1:26:35 p. m.[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/layout/AdminHeader.tsx[22m
+[2m1:26:53 p. m.[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/layout/AdminHeader.tsx[22m
+[2m1:27:01 p. m.[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/layout/AdminHeader.tsx[22m
+[2m1:29:16 p. m.[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/pages/clinicas/ClinicasPage.tsx[22m
+[2m1:29:28 p. m.[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/layout/Sidebar.tsx[22m
+[2m1:29:38 p. m.[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/layout/AdminHeader.tsx[22m

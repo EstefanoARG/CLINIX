@@ -1,6 +1,6 @@
 from fastapi import APIRouter, Query, HTTPException
 
-from app.core.dependencies import DbSession, require_role
+from app.core.dependencies import ClinicalScope, DbSession, require_role
 from app.modules.admisiones.schemas import (
     HabitacionCreate, HabitacionUpdate, HabitacionResponse,
     AdmisionCreate, AdmisionUpdate, AdmisionResponse, AltaRequest,
@@ -15,12 +15,13 @@ AdminOrMedico = require_role(["Administrador", "Médico", "Recepcionista", "Enfe
 @router.get("/habitaciones", response_model=list[HabitacionResponse])
 def list_habitaciones(
     db: DbSession,
+    clinical_id: ClinicalScope,
     _ = AdminOrMedico,
     departamento_id: int | None = None,
     estado: str | None = None,
     tipo: str | None = None,
 ):
-    return HabitacionService(db).list(departamento_id=departamento_id, estado=estado, tipo=tipo)
+    return HabitacionService(db).list(departamento_id=departamento_id, estado=estado, tipo=tipo, clinical_id=clinical_id)
 
 @router.get("/habitaciones/{habitacion_id}", response_model=HabitacionResponse)
 def get_habitacion(habitacion_id: int, db: DbSession, _ = AdminOrMedico):
@@ -43,13 +44,14 @@ def delete_habitacion(habitacion_id: int, db: DbSession, _ = require_role(["Admi
 @router.get("/admisiones", response_model=dict)
 def list_admisiones(
     db: DbSession,
+    clinical_id: ClinicalScope,
     _ = AdminOrMedico,
     skip: int = Query(0, ge=0),
     limit: int = Query(100, ge=1, le=500),
     estado: str | None = None,
     paciente_id: int | None = None,
 ):
-    return AdmisionService(db).list(skip=skip, limit=limit, estado=estado, paciente_id=paciente_id)
+    return AdmisionService(db).list(skip=skip, limit=limit, estado=estado, paciente_id=paciente_id, clinical_id=clinical_id)
 
 @router.get("/admisiones/{admision_id}", response_model=AdmisionResponse)
 def get_admision(admision_id: int, db: DbSession, _ = AdminOrMedico):
