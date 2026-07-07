@@ -12,20 +12,24 @@ interface PatientResult {
   nombre: string;
   apellido: string;
   ultima_cita: string | null;
+  ultimo_estado: string | null;
+  ultima_cita_id: number | null;
 }
 
 interface CommandPaletteProps {
   open: boolean;
   onClose: () => void;
   onSelectPatient: (slotId: number) => void;
-  pacientes: { paciente_id: number; id: number; name: string; status: string }[];
+  onGoToDate?: (date: string) => void;
+  pacientes: { paciente_id: number; id: number; name: string; status: string; time?: string }[];
 }
 
-export default function CommandPalette({ open, onClose, onSelectPatient, pacientes }: CommandPaletteProps) {
+export default function CommandPalette({ open, onClose, onSelectPatient, onGoToDate, pacientes }: CommandPaletteProps) {
   const [query, setQuery] = useState('');
   const [patients, setPatients] = useState<PatientResult[]>([]);
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [loaded, setLoaded] = useState(false);
+  const [dateFilter, setDateFilter] = useState('');
   const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -42,7 +46,9 @@ export default function CommandPalette({ open, onClose, onSelectPatient, pacient
     setTimeout(() => inputRef.current?.focus(), 50);
   }, [open]);
 
-  const todayIds = new Set(pacientes.filter((p) => p.status !== 'libre').map((p) => p.paciente_id));
+  const todayMap = new Map(
+    pacientes.filter((p) => p.status !== 'libre').map((p) => [p.paciente_id, p])
+  );
 
   const filtered = patients.filter((p) => {
     if (!query.trim()) return true;
@@ -108,9 +114,9 @@ export default function CommandPalette({ open, onClose, onSelectPatient, pacient
             }}
             onClick={(e) => e.stopPropagation()}
           >
-            {/* Search input */}
-            <Box sx={{ display: 'flex', alignItems: 'center', px: 2.5, py: 1.5, borderBottom: '1px solid #E5E7EB' }}>
-              <Search size={18} color="#94A3B8" style={{ marginRight: 10, flexShrink: 0 }} />
+            {/* Search input + date filter */}
+            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, px: 2.5, py: 1.5, borderBottom: '1px solid #E5E7EB' }}>
+              <Search size={18} color="#94A3B8" style={{ flexShrink: 0 }} />
               <TextField
                 inputRef={inputRef}
                 value={query}
@@ -130,6 +136,32 @@ export default function CommandPalette({ open, onClose, onSelectPatient, pacient
                   '& .MuiInput-root:hover:before': { border: 'none' },
                 }}
               />
+              <TextField
+                type="date"
+                size="small"
+                value={dateFilter}
+                onChange={(e) => setDateFilter(e.target.value)}
+                slotProps={{ inputLabel: { shrink: true } }}
+                sx={{
+                  minWidth: 140,
+                  '& .MuiOutlinedInput-root': { borderRadius: 1.5, fontSize: 12, bgcolor: '#F8FAFC' },
+                }}
+              />
+              {dateFilter && (
+                <Box
+                  onClick={() => {
+                    if (onGoToDate) onGoToDate(dateFilter);
+                    onClose();
+                  }}
+                  sx={{
+                    px: 1.5, py: 0.6, borderRadius: 1.5, cursor: 'pointer', whiteSpace: 'nowrap',
+                    bgcolor: '#2563EB', color: '#fff', fontSize: 12, fontWeight: 600,
+                    '&:hover': { bgcolor: '#1D4ED8' },
+                  }}
+                >
+                  Ir a fecha
+                </Box>
+              )}
             </Box>
 
             {/* Results */}
@@ -146,7 +178,8 @@ export default function CommandPalette({ open, onClose, onSelectPatient, pacient
                 </Box>
               ) : (
                 filtered.map((p, i) => {
-                  const enAgenda = todayIds.has(p.paciente_id);
+                  const slotInfo = todayMap.get(p.paciente_id);
+                  const enAgenda = !!slotInfo;
                   return (
                     <ListItemButton
                       key={p.paciente_id}
@@ -164,7 +197,7 @@ export default function CommandPalette({ open, onClose, onSelectPatient, pacient
                       </Avatar>
                       <ListItemText
                         primary={`${p.nombre} ${p.apellido}`}
-                        secondary={`${p.dni}${p.ultima_cita ? ` · Última cita: ${new Date(p.ultima_cita).toLocaleDateString('es-PE')}` : ''}`}
+                        secondary={`${p.dni}${enAgenda && slotInfo?.time ? ` · ${slotInfo.time}` : ''}${p.ultima_cita ? ` · Última: ${new Date(p.ultima_cita).toLocaleDateString('es-PE')}` : ''}`}
                         slotProps={{
                           primary: { sx: { fontSize: 13, fontWeight: 500, color: '#0F172A' } },
                           secondary: { sx: { fontSize: 11, color: '#94A3B8' } },
@@ -172,9 +205,9 @@ export default function CommandPalette({ open, onClose, onSelectPatient, pacient
                       />
                       {enAgenda ? (
                         <Chip
-                          label="En agenda"
+                          label={slotInfo?.time || "En agenda"}
                           size="small"
-                          sx={{ height: 20, fontSize: 10, bgcolor: '#D1FAE5', color: '#065F46', fontWeight: 500, '& .MuiChip-label': { px: 1 } }}
+                          sx={{ height: 20, fontSize: 10, bgcolor: '#DBEAFE', color: '#1E40AF', fontWeight: 600, '& .MuiChip-label': { px: 1 } }}
                         />
                       ) : (
                         <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.3, color: '#CBD5E1' }}>

@@ -1,5 +1,5 @@
 import type { FormEvent } from 'react';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import {
   Alert,
   Box,
@@ -10,6 +10,7 @@ import {
   FormControlLabel,
   Grid,
   MenuItem,
+  Snackbar,
   Step,
   StepLabel,
   Stepper,
@@ -17,7 +18,7 @@ import {
   Typography,
 } from '@mui/material';
 import { motion } from 'framer-motion';
-import { Building2, CreditCard, Rocket, UserRound } from 'lucide-react';
+import { Building2, CheckCircle, CreditCard, Rocket, UserRound } from 'lucide-react';
 import { useContactForm } from '../../hooks/useContactForm';
 
 const implementationAreas = [
@@ -39,12 +40,24 @@ const steps = ['Responsable', 'Clinica', 'Plan y pago', 'Activacion'];
 
 export default function ContactForm() {
   const [activeStep, setActiveStep] = useState(0);
+  const [snackOpen, setSnackOpen] = useState(false);
   const {
-    form, errors, submitting, cooldown, status,
-    updateField, handleSubmit,
+    form, errors, submitting, cooldown, status, errorMessage, touched,
+    updateField, validateStep, handleSubmit,
   } = useContactForm();
 
-  const next = () => setActiveStep((step) => Math.min(step + 1, steps.length - 1));
+  useEffect(() => {
+    if (status === 'success') {
+      setSnackOpen(true);
+      setActiveStep(0);
+    }
+  }, [status]);
+
+  const next = () => {
+    if (validateStep(activeStep)) {
+      setActiveStep((step) => Math.min(step + 1, steps.length - 1));
+    }
+  };
   const back = () => setActiveStep((step) => Math.max(step - 1, 0));
 
   const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
@@ -53,7 +66,10 @@ export default function ContactForm() {
       next();
       return;
     }
-    await handleSubmit();
+    const errorStep = await handleSubmit();
+    if (typeof errorStep === 'number' && errorStep >= 0) {
+      setActiveStep(errorStep);
+    }
   };
 
   return (
@@ -98,13 +114,13 @@ export default function ContactForm() {
             </Stepper>
 
             {status === 'success' && (
-              <Alert severity="success" sx={{ mb: 3 }}>
-                Clinica creada. Enviamos el usuario administrador y el usuario demo al correo del solicitante.
+              <Alert severity="success" sx={{ mb: 3 }} icon={<CheckCircle size={20} />}>
+                Clinica creada exitosamente. Revisa tu correo con las credenciales de acceso.
               </Alert>
             )}
             {status === 'error' && (
               <Alert severity="error" sx={{ mb: 3 }}>
-                No se pudo completar el onboarding. Verifica los datos o intenta con otro RUC/correo.
+                {errorMessage || 'Error al crear la clinica. Verifica los datos e intenta de nuevo.'}
               </Alert>
             )}
 
@@ -116,19 +132,19 @@ export default function ContactForm() {
                   </Typography>
                 </Grid>
                 <Grid size={{ xs: 12, sm: 6 }}>
-                  <TextField fullWidth label="Nombre(s)" required value={form.firstName} error={Boolean(errors.firstName)} helperText={errors.firstName} onChange={(event) => updateField('firstName', event.target.value)} />
+                  <TextField fullWidth label="Nombre(s)" required value={form.firstName} error={!!errors.firstName && touched.firstName} helperText={errors.firstName && touched.firstName ? errors.firstName : ' '} onChange={(event) => updateField('firstName', event.target.value)} />
                 </Grid>
                 <Grid size={{ xs: 12, sm: 6 }}>
-                  <TextField fullWidth label="Apellidos" required value={form.lastName} error={Boolean(errors.lastName)} helperText={errors.lastName} onChange={(event) => updateField('lastName', event.target.value)} />
+                  <TextField fullWidth label="Apellidos" required value={form.lastName} error={!!errors.lastName && touched.lastName} helperText={errors.lastName && touched.lastName ? errors.lastName : ' '} onChange={(event) => updateField('lastName', event.target.value)} />
                 </Grid>
                 <Grid size={{ xs: 12, sm: 6 }}>
-                  <TextField fullWidth label="Correo del administrador" required type="email" value={form.email} error={Boolean(errors.email)} helperText={errors.email} onChange={(event) => updateField('email', event.target.value)} />
+                  <TextField fullWidth label="Correo del administrador" required type="email" value={form.email} error={!!errors.email && touched.email} helperText={errors.email && touched.email ? errors.email : ' '} onChange={(event) => updateField('email', event.target.value)} />
                 </Grid>
                 <Grid size={{ xs: 12, sm: 6 }}>
-                  <TextField fullWidth label="Telefono celular" required value={form.phone} error={Boolean(errors.phone)} helperText={errors.phone} onChange={(event) => updateField('phone', event.target.value)} />
+                  <TextField fullWidth label="Telefono celular" required value={form.phone} placeholder="+51 999888777" error={!!errors.phone && touched.phone} helperText={errors.phone && touched.phone ? errors.phone : ' '} onChange={(event) => updateField('phone', event.target.value)} />
                 </Grid>
                 <Grid size={{ xs: 12 }}>
-                  <TextField fullWidth label="Horario para contactar" value={form.contactSchedule} onChange={(event) => updateField('contactSchedule', event.target.value)} />
+                  <TextField fullWidth label="Horario para contactar" type="datetime-local" value={form.contactSchedule} onChange={(event) => updateField('contactSchedule', event.target.value)} slotProps={{ inputLabel: { shrink: true } }} />
                 </Grid>
               </Grid>
             )}
@@ -141,16 +157,16 @@ export default function ContactForm() {
                   </Typography>
                 </Grid>
                 <Grid size={{ xs: 12, sm: 7 }}>
-                  <TextField fullWidth label="Nombre de la clinica" required value={form.clinicName} error={Boolean(errors.clinicName)} helperText={errors.clinicName} onChange={(event) => updateField('clinicName', event.target.value)} />
+                  <TextField fullWidth label="Nombre de la clinica" required value={form.clinicName} error={!!errors.clinicName && touched.clinicName} helperText={errors.clinicName && touched.clinicName ? errors.clinicName : ' '} onChange={(event) => updateField('clinicName', event.target.value)} />
                 </Grid>
                 <Grid size={{ xs: 12, sm: 5 }}>
-                  <TextField fullWidth label="RUC / Identificador fiscal" required value={form.clinicRuc} error={Boolean(errors.clinicRuc)} helperText={errors.clinicRuc} onChange={(event) => updateField('clinicRuc', event.target.value)} />
+                  <TextField fullWidth label="RUC / Identificador fiscal" required value={form.clinicRuc} placeholder="12345678901" error={!!errors.clinicRuc && touched.clinicRuc} helperText={errors.clinicRuc && touched.clinicRuc ? errors.clinicRuc : ' '} onChange={(event) => updateField('clinicRuc', event.target.value)} />
                 </Grid>
                 <Grid size={{ xs: 12 }}>
-                  <TextField fullWidth label="Direccion de la sede principal" required value={form.clinicAddress} error={Boolean(errors.clinicAddress)} helperText={errors.clinicAddress} onChange={(event) => updateField('clinicAddress', event.target.value)} />
+                  <TextField fullWidth label="Direccion de la sede principal" required value={form.clinicAddress} error={!!errors.clinicAddress && touched.clinicAddress} helperText={errors.clinicAddress && touched.clinicAddress ? errors.clinicAddress : ' '} onChange={(event) => updateField('clinicAddress', event.target.value)} />
                 </Grid>
                 <Grid size={{ xs: 12 }}>
-                  <TextField fullWidth select label="Donde necesitas implementar CLINIX" required value={form.implementationArea} error={Boolean(errors.implementationArea)} helperText={errors.implementationArea} onChange={(event) => updateField('implementationArea', event.target.value)}>
+                  <TextField fullWidth select label="Donde necesitas implementar CLINIX" required value={form.implementationArea} error={!!errors.implementationArea && touched.implementationArea} helperText={errors.implementationArea && touched.implementationArea ? errors.implementationArea : ' '} onChange={(event) => updateField('implementationArea', event.target.value)}>
                     <MenuItem value="" disabled>- Seleccionar -</MenuItem>
                     {implementationAreas.map((item) => <MenuItem key={item.value} value={item.value}>{item.label}</MenuItem>)}
                   </TextField>
@@ -169,21 +185,21 @@ export default function ContactForm() {
                   </Typography>
                 </Grid>
                 <Grid size={{ xs: 12 }}>
-                  <TextField fullWidth select label="Plan" required value={form.selectedPlan} error={Boolean(errors.selectedPlan)} helperText={errors.selectedPlan} onChange={(event) => updateField('selectedPlan', event.target.value)}>
+                  <TextField fullWidth select label="Plan" required value={form.selectedPlan} error={!!errors.selectedPlan && touched.selectedPlan} helperText={errors.selectedPlan && touched.selectedPlan ? errors.selectedPlan : ' '} onChange={(event) => updateField('selectedPlan', event.target.value)}>
                     {plans.map((item) => <MenuItem key={item.value} value={item.value}>{item.label}</MenuItem>)}
                   </TextField>
                 </Grid>
                 <Grid size={{ xs: 12 }}>
-                  <TextField fullWidth label="Titular de la tarjeta" required value={form.cardholderName} error={Boolean(errors.cardholderName)} helperText={errors.cardholderName} onChange={(event) => updateField('cardholderName', event.target.value)} />
+                  <TextField fullWidth label="Titular de la tarjeta" required value={form.cardholderName} error={!!errors.cardholderName && touched.cardholderName} helperText={errors.cardholderName && touched.cardholderName ? errors.cardholderName : ' '} onChange={(event) => updateField('cardholderName', event.target.value)} />
                 </Grid>
                 <Grid size={{ xs: 12, sm: 6 }}>
-                  <TextField fullWidth label="Numero de tarjeta" required value={form.cardNumber} error={Boolean(errors.cardNumber)} helperText={errors.cardNumber} onChange={(event) => updateField('cardNumber', event.target.value)} />
+                  <TextField fullWidth label="Numero de tarjeta" required value={form.cardNumber} placeholder="1234 5678 9012 3456" error={!!errors.cardNumber && touched.cardNumber} helperText={errors.cardNumber && touched.cardNumber ? errors.cardNumber : ' '} onChange={(event) => updateField('cardNumber', event.target.value)} />
                 </Grid>
                 <Grid size={{ xs: 6, sm: 3 }}>
-                  <TextField fullWidth label="MM/AA" required value={form.cardExpiry} error={Boolean(errors.cardExpiry)} helperText={errors.cardExpiry} onChange={(event) => updateField('cardExpiry', event.target.value)} />
+                  <TextField fullWidth label="MM/AA" required value={form.cardExpiry} placeholder="12/28" error={!!errors.cardExpiry && touched.cardExpiry} helperText={errors.cardExpiry && touched.cardExpiry ? errors.cardExpiry : ' '} onChange={(event) => updateField('cardExpiry', event.target.value)} />
                 </Grid>
                 <Grid size={{ xs: 6, sm: 3 }}>
-                  <TextField fullWidth label="CVV" required type="password" value={form.cardCvv} error={Boolean(errors.cardCvv)} helperText={errors.cardCvv} onChange={(event) => updateField('cardCvv', event.target.value)} />
+                  <TextField fullWidth label="CVV" required type="password" value={form.cardCvv} placeholder="123" error={!!errors.cardCvv && touched.cardCvv} helperText={errors.cardCvv && touched.cardCvv ? errors.cardCvv : ' '} onChange={(event) => updateField('cardCvv', event.target.value)} />
                 </Grid>
               </Grid>
             )}
@@ -216,6 +232,17 @@ export default function ContactForm() {
                 {submitting ? <CircularProgress size={24} color="inherit" /> : activeStep < steps.length - 1 ? 'Continuar' : 'Crear clinica y enviar accesos'}
               </Button>
             </Box>
+
+            <Snackbar
+              open={snackOpen}
+              autoHideDuration={6000}
+              onClose={() => setSnackOpen(false)}
+              anchorOrigin={{ vertical: 'top', horizontal: 'center' }}
+            >
+              <Alert severity="success" variant="filled" onClose={() => setSnackOpen(false)}>
+                Clinica creada correctamente. Revisa tu correo.
+              </Alert>
+            </Snackbar>
           </Box>
         </motion.div>
       </Container>

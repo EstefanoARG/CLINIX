@@ -21,6 +21,7 @@ interface TestimonialsProps {
 }
 
 export default function Testimonials({ reviews }: TestimonialsProps) {
+  const [failedImages, setFailedImages] = useState<number[]>([]);
   const autoplayPlugin = useMemo(
     () => Autoplay({ delay: 5000, stopOnInteraction: false }),
     [],
@@ -30,6 +31,9 @@ export default function Testimonials({ reviews }: TestimonialsProps) {
     [autoplayPlugin],
   );
   const [selectedIndex, setSelectedIndex] = useState(0);
+  const handleImageError = useCallback((idx: number) => {
+    setFailedImages((prev) => (prev.includes(idx) ? prev : [...prev, idx]));
+  }, []);
 
   const onSelect = useCallback(() => {
     if (!emblaApi) return;
@@ -79,6 +83,7 @@ export default function Testimonials({ reviews }: TestimonialsProps) {
                 'Dr. Ricardo Munoz Leon': '/images/dr-ricardo-munoz-leon.png',
               };
               const avatarSrc = localImages[review.name] || review.avatar || undefined;
+              const showSrc = avatarSrc && !failedImages.includes(idx) ? avatarSrc : undefined;
               return (
               <Box key={`${review.name}-${idx}`} sx={{ flex: '0 0 100%', minWidth: 0, px: { xs: 1, md: 4 } }}>
                 <Box
@@ -99,11 +104,12 @@ export default function Testimonials({ reviews }: TestimonialsProps) {
                     "{review.text}"
                   </Typography>
                   <Avatar
-                    src={avatarSrc}
+                    src={showSrc}
                     alt={review.name}
+                    onError={() => handleImageError(idx)}
                     sx={{
                       width: 72, height: 72, mx: 'auto', mb: 2, border: '3px solid #DBEAFE',
-                      bgcolor: review.avatar ? undefined : stringToColor(review.name),
+                      bgcolor: !showSrc ? stringToColor(review.name) : undefined,
                       fontSize: '1.5rem',
                       fontWeight: 700,
                     }}

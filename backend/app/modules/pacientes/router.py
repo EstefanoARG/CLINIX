@@ -137,3 +137,9 @@ def download_documento(paciente_id: int, historial_id: int, documento_id: int, d
     service = PacienteService(db)
     filepath, filename = service.get_documento_path(paciente_id, historial_id, documento_id)
     return FileResponse(filepath, filename=filename)
+
+
+@router.post("/{paciente_id}/enviar-historial")
+def enviar_historial(paciente_id: int, db: DbSession, _ = require_role(["Administrador", "Médico"])):
+    service = PacienteService(db)
+    return service.enviar_historial_email(paciente_id)

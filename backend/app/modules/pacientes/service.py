@@ -3,15 +3,18 @@ from __future__ import annotations
 import os
 import math
 from uuid import uuid4
-from datetime import datetime
+from datetime import datetime, timedelta
 
 from fastapi import UploadFile
 from sqlalchemy.orm import Session, joinedload
 
 from app.core.config import settings
 from app.core.audit import registrar_auditoria
-from app.core.exceptions import NotFoundError, ConflictError
-from app.models import Paciente, HistoriaClinica, DocumentoAdjunto, Medico
+from app.core.exceptions import NotFoundError, ConflictError, ServiceError
+from app.core.pdf_generator import generar_pdf_historial
+from app.core.email_sender import send_historial_email, send_appointment_confirmation
+from app.core.events import CitaConfirmada, publish
+from app.models import Paciente, HistoriaClinica, DocumentoAdjunto, Medico, Cita, Especialidad
 from app.modules.pacientes.schemas import (
     PacienteCreate, PacienteUpdate,
     HistoriaClinicaCreate, HistoriaClinicaUpdate,
@@ -199,7 +202,7 @@ class PacienteService:
         return [_historia_to_dict(h) for h in historias]
 
     def create_historia(self, paciente_id: int, data: HistoriaClinicaCreate) -> dict:
-        self._get_paciente_orm(paciente_id)
+        paciente = self._get_paciente_orm(paciente_id)
         historia = HistoriaClinica(
             PacienteID=paciente_id,
             MedicoID=data.medico_id,
@@ -217,6 +220,61 @@ class PacienteService:
         registrar_auditoria(self.db, None, "CREAR_HISTORIA",
                             f"Historia clínica creada para paciente {paciente_id}",
                             "HISTORIA_CLINICA", historia.HistorialID)
+
+        # --- Si el médico indicó una próxima cita, crear una RESERVA pendiente ---
+        # La reserva aparecerá en la Bandeja de Recepción para que el recepcionista la apruebe
+        if data.proxima_cita_fecha:
+            try:
+                from datetime import time
+                fecha_prox = datetime.fromisoformat(data.proxima_cita_fecha)
+                if fecha_prox.time() == time(0, 0):
+                    fecha_prox = fecha_prox.replace(hour=8, minute=0)
+
+                medico_orm = self.db.query(Medico).options(
+                    joinedload(Medico.usuario),
+                    joinedload(Medico.especialidad),
+                ).filter(Medico.MedicoID == data.medico_id).first()
+
+                if medico_orm:
+                    # Crear una ReservaWeb en estado Pendiente para que aparezca en la bandeja
+                    from app.models import ReservaWeb
+                    reserva = ReservaWeb(
+                        PacienteID=paciente_id,
+                        NombreSolicitante=f"{paciente.Nombre} {paciente.Apellido}",
+                        DNISolicitante=paciente.DNI,
+                        EmailSolicitante=paciente.Email or "",
+                        TelefonoSolicitante=paciente.Telefono,
+                        EspecialidadID=medico_orm.EspecialidadID,
+                        MedicoID=data.medico_id,
+                        FechaHoraDeseada=fecha_prox,
+                        MotivoConsulta=f"Control / Seguimiento - Derivado de historia #{historia.HistorialID}",
+                        Estado="Pendiente",
+                        AceptaTerminos=True,
+                    )
+                    self.db.add(reserva)
+                    self.db.commit()
+                    self.db.refresh(reserva)
+
+                    # Enviar correo de aviso al paciente de que su solicitud fue recibida
+                    if paciente.Email:
+                        try:
+                            from app.core.email_sender import send_reserva_received
+                            especialidad_nombre = medico_orm.especialidad.NombreEspecialidad if medico_orm.especialidad else ""
+                            fecha_fmt = fecha_prox.strftime("%d/%m/%Y %H:%M")
+                            send_reserva_received(
+                                paciente.Email,
+                                f"{paciente.Nombre} {paciente.Apellido}",
+                                especialidad_nombre,
+                                fecha_fmt,
+                            )
+                        except Exception as e:
+                            import logging
+                            logging.getLogger(__name__).error(f"Error enviando correo de solicitud recibida: {e}")
+
+            except Exception as e:
+                import logging
+                logging.getLogger(__name__).warning(f"No se pudo crear la reserva de seguimiento: {e}")
+
         return _historia_to_dict(historia)
 
     def get_historia(self, paciente_id: int, historial_id: int) -> dict:
@@ -347,6 +405,26 @@ class PacienteService:
         if not doc.BlobURL or not os.path.exists(doc.BlobURL):
             raise NotFoundError("File not found on disk")
         return doc.BlobURL, doc.NombreArchivo
+
+    def enviar_historial_email(self, paciente_id: int) -> dict:
+        paciente = self._get_paciente_orm(paciente_id)
+        if not paciente.Email:
+            raise ServiceError("El paciente no tiene un email registrado")
+
+        historias = self.get_historias(paciente_id)
+        paciente_data = {
+            "nombre": paciente.Nombre,
+            "apellido": paciente.Apellido,
+            "dni": paciente.DNI,
+        }
+
+        pdf_bytes = generar_pdf_historial(paciente_data, historias)
+        ok = send_historial_email(paciente.Email, f"{paciente.Nombre} {paciente.Apellido}", pdf_bytes)
+
+        if not ok:
+            raise ServiceError("No se pudo enviar el correo. Verifica la configuracion SMTP.")
+
+        return {"mensaje": "Historial enviado correctamente", "email": paciente.Email}
 
     def delete_documento(self, paciente_id: int, historial_id: int, documento_id: int) -> None:
         self._get_historia_orm(paciente_id, historial_id)
