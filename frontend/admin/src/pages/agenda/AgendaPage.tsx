@@ -63,6 +63,8 @@ export default function AgendaPage() {
   const [historyPanelOpen, setHistoryPanelOpen] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [pacienteHistorias, setPacienteHistorias] = useState<HistoriaClinica[]>([]);
+  const [saving, setSaving] = useState(false);
+  const [snackbar, setSnackbar] = useState<{ message: string; severity: 'success' | 'error' } | null>(null);
 
   const toggleHistoryPanel = () => setHistoryPanelOpen((v) => !v);
 
@@ -148,6 +150,13 @@ export default function AgendaPage() {
 
   const addDaysFn = (d: Date, n: number) => { const r = new Date(d); r.setDate(r.getDate() + n); return r; };
 
+  const goToDate = (dateStr: string) => {
+    const d = new Date(dateStr + 'T12:00:00');
+    if (!isNaN(d.getTime())) {
+      setFecha(d);
+    }
+  };
+
   const selectPatient = async (id: number) => {
     const p = pacientes.find((x) => x.id === id);
     if (!p) return;
@@ -191,13 +200,24 @@ export default function AgendaPage() {
     const p = pacientes.find((x) => x.id === activeId);
     if (!p) return;
 
+    // Validación de campos requeridos
     const diagnosticoCompleto = cieRows
       .filter((r) => r.code || r.desc)
       .map((r) => `${r.code} - ${r.desc}`)
       .join('; ');
 
+    if (!tratamiento.trim()) {
+      setSnackbar({ message: 'El campo "Indicaciones y medicación" es obligatorio', severity: 'error' });
+      return;
+    }
+    if (!diagnosticoCompleto.trim()) {
+      setSnackbar({ message: 'Debe agregar al menos un diagnóstico CIE-10', severity: 'error' });
+      return;
+    }
+
+    setSaving(true);
     try {
-      await api.post(`/pacientes/${p.paciente_id}/historias`, {
+      const historiaPayload: Record<string, any> = {
         medico_id: 0,
         cita_id: p.citaId,
         anamnesis: `Motivo: ${motivo}\nTiempo: ${tiempo}\nEnfermedad actual: ${enfermedad}\nAntecedentes: ${antecedentes}`,
@@ -205,14 +225,31 @@ export default function AgendaPage() {
         tratamiento,
         prescripcion: observaciones,
         observaciones: `Próxima cita: ${proximaCita}\nDerivación: ${derivacion}`,
-      });
+      };
+      // Enviar próxima cita como campo separado para que el backend la procese
+      if (proximaCita) {
+        historiaPayload.proxima_cita_fecha = new Date(proximaCita + 'T08:00:00').toISOString();
+      }
+      await api.post(`/pacientes/${p.paciente_id}/historias`, historiaPayload);
 
       if (p.citaId) {
         await api.put(`/citas/${p.citaId}`, { estado_cita: 'Completada' });
       }
 
+      // Enviar PDF del historial al email del paciente automáticamente
+      try {
+        await api.post(`/pacientes/${p.paciente_id}/enviar-historial`);
+        setSnackbar({ message: 'Ficha guardada y PDF enviado al correo del paciente', severity: 'success' });
+      } catch {
+        setSnackbar({ message: 'Ficha guardada. No se pudo enviar el PDF (verificar email del paciente)', severity: 'success' });
+      }
+
       loadAgenda();
-    } catch {}
+    } catch (err: any) {
+      setSnackbar({ message: err?.response?.data?.detail || 'Error al guardar la ficha', severity: 'error' });
+    } finally {
+      setSaving(false);
+    }
   };
 
   const activePatient = activeId ? pacientes.find((p) => p.id === activeId) : null;
@@ -374,32 +411,10 @@ export default function AgendaPage() {
           })}
         </Box>
 
-        <Box sx={{ p: 1.5, borderTop: '1px solid #E5E7EB', display: 'flex', flexDirection: 'column', gap: 1 }}>
-          <Box
-            onClick={() => setPaletteOpen(true)}
-            sx={{
-              display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 0.75,
-              py: 0.6, borderRadius: 1.5, cursor: 'pointer',
-              color: '#9CA3AF', fontSize: 11, fontWeight: 500,
-              bgcolor: '#F8FAFC', border: '1px solid #E5E7EB',
-              '&:hover': { bgcolor: '#F1F5F9', color: '#6B7280' },
-            }}
-          >
-            <Command size={12} />
-            Buscar paciente (Ctrl+K)
-          </Box>
-          <Button
-            fullWidth
-            startIcon={<Plus size={16} />}
-            sx={{
-              py: 1, borderRadius: 2, fontSize: 13, textTransform: 'none',
-              color: '#2563EB', border: '1.5px dashed #2563EB',
-              bgcolor: '#F8FAFC',
-              '&:hover': { bgcolor: '#EFF6FF', borderColor: '#1D4ED8' },
-            }}
-          >
-            Nuevo turno
-          </Button>
+        <Box sx={{ p: 1.5, borderTop: '1px solid #E5E7EB' }}>
+          <Typography variant="caption" sx={{ color: '#94A3B8', fontSize: 10, textAlign: 'center', display: 'block' }}>
+            {pacientes.length} pacientes · {filteredSlots.filter(s => s.status === 'pendiente').length} pendientes
+          </Typography>
         </Box>
       </Box>
 
@@ -684,8 +699,8 @@ export default function AgendaPage() {
                             }
                             setCieRows(next);
                           }}
-                          renderOption={(props, option) => (
-                            <Box component="li" {...props} sx={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', py: 1 }}>
+                          renderOption={({ key, ...props }, option) => (
+                            <Box component="li" key={key} {...props} sx={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', py: 1 }}>
                               <Typography variant="body2" sx={{ fontWeight: 600 }}>
                                 {option.codigo} — {option.descripcion}
                               </Typography>
@@ -871,6 +886,7 @@ export default function AgendaPage() {
         open={paletteOpen}
         onClose={() => setPaletteOpen(false)}
         onSelectPatient={(slotId) => selectPatient(slotId)}
+        onGoToDate={goToDate}
         pacientes={pacientes}
       />
     </Paper>

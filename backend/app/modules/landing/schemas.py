@@ -1,4 +1,9 @@
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, ConfigDict
+
+
+def _camel(s: str) -> str:
+    first, *rest = s.split("_")
+    return first + "".join(w.capitalize() for w in rest)
 
 
 class LandingPlanFeatureResponse(BaseModel):
@@ -60,6 +65,7 @@ class LandingDataResponse(BaseModel):
 
 
 class LandingContactCreate(BaseModel):
+    model_config = ConfigDict(populate_by_name=True, alias_generator=_camel)
     first_name: str = Field(..., min_length=2, max_length=120)
     last_name: str = Field(..., min_length=2, max_length=120)
     email: str = Field(..., min_length=5, max_length=120, pattern=r"^[^@\s]+@[^@\s]+\.[^@\s]+$")

@@ -64,6 +64,7 @@ class HistoriaClinicaCreate(BaseModel):
     tratamiento: str = Field(..., min_length=1)
     prescripcion: str | None = None
     observaciones: str | None = None
+    proxima_cita_fecha: str | None = None
 
 
 class HistoriaClinicaUpdate(BaseModel):

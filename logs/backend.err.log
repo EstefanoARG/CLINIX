@@ -1,64 +1,753 @@
-INFO:     Will watch for changes in these directories: ['C:\\Users\\andre\\OneDrive\\Documentos\\GitHub\\CLINIX\\backend']
+INFO:     Will watch for changes in these directories: ['C:\\Users\\USER\\Documents\\Clinix\\CLINIX\\backend']
 INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
-INFO:     Started reloader process [2460] using WatchFiles
-INFO:     Started server process [32416]
+INFO:     Started reloader process [32024] using WatchFiles
+INFO:     Started server process [36788]
 INFO:     Waiting for application startup.
 INFO:     Application startup complete.
-WARNING:  WatchFiles detected changes in 'app\core\dependencies.py'. Reloading...
+WARNING:  WatchFiles detected changes in 'app\core\email_template.py'. Reloading...
 INFO:     Shutting down
 INFO:     Waiting for application shutdown.
 INFO:     Application shutdown complete.
-INFO:     Finished server process [32416]
-WARNING:  WatchFiles detected changes in 'app\modules\personal\service.py', 'app\modules\personal\router.py', 'app\modules\personal\schemas.py'. Reloading...
-Process SpawnProcess-2:
+INFO:     Finished server process [36788]
+WARNING:  WatchFiles detected changes in 'app\core\email_sender.py', 'app\core\email_template.py'. Reloading...
+INFO:     Started server process [39184]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [39184]
+INFO:     Started server process [24208]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+WARNING:  WatchFiles detected changes in 'app\core\email_template.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [24208]
+WARNING:  WatchFiles detected changes in 'app\core\email_template.py'. Reloading...
+INFO:     Started server process [18028]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [18028]
+INFO:     Started server process [19044]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+WARNING:  WatchFiles detected changes in 'app\core\email_template.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [19044]
+WARNING:  WatchFiles detected changes in 'app\core\email_template.py'. Reloading...
+INFO:     Started server process [21000]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [21000]
+INFO:     Started server process [40612]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+WARNING:  WatchFiles detected changes in 'app\core\email_template.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [40612]
+WARNING:  WatchFiles detected changes in '.venv\Lib\site-packages\PIL\PsdImagePlugin.py', '.venv\Lib\site-packages\PIL\_version.py', '.venv\Lib\site-packages\PIL\FitsImagePlugin.py', '.venv\Lib\site-packages\PIL\ImageQt.py', '.venv\Lib\site-packages\PIL\DdsImagePlugin.py', '.venv\Lib\site-packages\PIL\EpsImagePlugin.py', '.venv\Lib\site-packages\PIL\TgaImagePlugin.py', '.venv\Lib\site-packages\PIL\TarIO.py', '.venv\Lib\site-packages\PIL\BufrStubImagePlugin.py', '.venv\Lib\site-packages\PIL\DcxImagePlugin.py', '.venv\Lib\site-packages\PIL\ImageWin.py', '.venv\Lib\site-packages\PIL\FpxImagePlugin.py', '.venv\Lib\site-packages\PIL\Image.py', '.venv\Lib\site-packages\PIL\MspImagePlugin.py', '.venv\Lib\site-packages\PIL\MicImagePlugin.py', '.venv\Lib\site-packages\PIL\ImageMorph.py', '.venv\Lib\site-packages\PIL\ImageDraw2.py', '.venv\Lib\site-packages\PIL\WmfImagePlugin.py', '.venv\Lib\site-packages\PIL\_typing.py', '.venv\Lib\site-packages\PIL\CurImagePlugin.py', '.venv\Lib\site-packages\PIL\ImageStat.py', '.venv\Lib\site-packages\PIL\TiffTags.py', '.venv\Lib\site-packages\PIL\SunImagePlugin.py', '.venv\Lib\site-packages\PIL\ImageTransform.py', '.venv\Lib\site-packages\PIL\ImageTk.py', '.venv\Lib\site-packages\PIL\ContainerIO.py', '.venv\Lib\site-packages\PIL\ImageDraw.py', '.venv\Lib\site-packages\PIL\McIdasImagePlugin.py', '.venv\Lib\site-packages\PIL\GbrImagePlugin.py', '.venv\Lib\site-packages\PIL\FontFile.py', '.venv\Lib\site-packages\PIL\_deprecate.py', '.venv\Lib\site-packages\PIL\IcoImagePlugin.py', '.venv\Lib\site-packages\PIL\_util.py', '.venv\Lib\site-packages\PIL\MpegImagePlugin.py', '.venv\Lib\site-packages\PIL\BdfFontFile.py', '.venv\Lib\site-packages\PIL\IcnsImagePlugin.py', '.venv\Lib\site-packages\PIL\PcxImagePlugin.py', '.venv\Lib\site-packages\PIL\ImagePalette.py', '.venv\Lib\site-packages\PIL\PSDraw.py', '.venv\Lib\site-packages\PIL\BlpImagePlugin.py', '.venv\Lib\site-packages\PIL\SgiImagePlugin.py', '.venv\Lib\site-packages\PIL\ImageChops.py', '.venv\Lib\site-packages\PIL\XbmImagePlugin.py', '.venv\Lib\site-packages\PIL\_binary.py', '.venv\Lib\site-packages\PIL\ImagePath.py', '.venv\Lib\site-packages\PIL\_tkinter_finder.py', '.venv\Lib\site-packages\PIL\SpiderImagePlugin.py', '.venv\Lib\site-packages\PIL\ExifTags.py', '.venv\Lib\site-packages\PIL\ImageFilter.py', '.venv\Lib\site-packages\PIL\Jpeg2KImagePlugin.py', '.venv\Lib\site-packages\PIL\ImageShow.py', '.venv\Lib\site-packages\PIL\__main__.py', '.venv\Lib\site-packages\PIL\PaletteFile.py', '.venv\Lib\site-packages\PIL\PdfParser.py', '.venv\Lib\site-packages\PIL\WebPImagePlugin.py', '.venv\Lib\site-packages\PIL\JpegPresets.py', '.venv\Lib\site-packages\PIL\ImtImagePlugin.py', '.venv\Lib\site-packages\PIL\BmpImagePlugin.py', '.venv\Lib\site-packages\PIL\ImageColor.py', '.venv\Lib\site-packages\PIL\PalmImagePlugin.py', '.venv\Lib\site-packages\PIL\QoiImagePlugin.py', '.venv\Lib\site-packages\PIL\ImageOps.py', '.venv\Lib\site-packages\PIL\__init__.py', '.venv\Lib\site-packages\PIL\GimpPaletteFile.py', '.venv\Lib\site-packages\PIL\PpmImagePlugin.py', '.venv\Lib\site-packages\PIL\JpegImagePlugin.py', '.venv\Lib\site-packages\PIL\ImageText.py', '.venv\Lib\site-packages\PIL\TiffImagePlugin.py', '.venv\Lib\site-packages\PIL\ImageMath.py', '.venv\Lib\site-packages\PIL\GifImagePlugin.py', '.venv\Lib\site-packages\PIL\ImageSequence.py', '.venv\Lib\site-packages\PIL\MpoImagePlugin.py', '.venv\Lib\site-packages\PIL\FtexImagePlugin.py', '.venv\Lib\site-packages\PIL\WalImageFile.py', '.venv\Lib\site-packages\PIL\PdfImagePlugin.py', '.venv\Lib\site-packages\PIL\PcdImagePlugin.py', '.venv\Lib\site-packages\PIL\ImageMode.py', '.venv\Lib\site-packages\PIL\PngImagePlugin.py', '.venv\Lib\site-packages\PIL\PcfFontFile.py', '.venv\Lib\site-packages\PIL\features.py', '.venv\Lib\site-packages\PIL\AvifImagePlugin.py', '.venv\Lib\site-packages\PIL\ImageGrab.py', '.venv\Lib\site-packages\PIL\ImImagePlugin.py', '.venv\Lib\site-packages\PIL\Hdf5StubImagePlugin.py', '.venv\Lib\site-packages\PIL\ImageEnhance.py', '.venv\Lib\site-packages\PIL\ImageFile.py', 'app\core\email_sender.py', '.venv\Lib\site-packages\PIL\GimpGradientFile.py', '.venv\Lib\site-packages\PIL\GdImageFile.py', '.venv\Lib\site-packages\PIL\FliImagePlugin.py', '.venv\Lib\site-packages\PIL\ImageFont.py', '.venv\Lib\site-packages\PIL\IptcImagePlugin.py', '.venv\Lib\site-packages\PIL\ImageCms.py', 'app\core\email_template.py', '.venv\Lib\site-packages\PIL\XpmImagePlugin.py', '.venv\Lib\site-packages\PIL\PixarImagePlugin.py', '.venv\Lib\site-packages\PIL\report.py', '.venv\Lib\site-packages\PIL\GribStubImagePlugin.py', '.venv\Lib\site-packages\PIL\XVThumbImagePlugin.py'. Reloading...
+INFO:     Started server process [26308]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [26308]
+INFO:     Started server process [40088]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+WARNING:  WatchFiles detected changes in 'app\core\email_sender.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [40088]
+WARNING:  WatchFiles detected changes in 'app\core\email_sender.py'. Reloading...
+INFO:     Started server process [17404]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [17404]
+INFO:     Started server process [39564]
+INFO:     Waiting for application startup.
+WARNING:  WatchFiles detected changes in 'app\core\email_template.py'. Reloading...
+INFO:     Application startup complete.
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [39564]
+WARNING:  WatchFiles detected changes in 'app\core\email_template.py'. Reloading...
+INFO:     Started server process [39328]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+WARNING:  WatchFiles detected changes in 'app\core\email_template.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [39328]
+WARNING:  WatchFiles detected changes in 'app\core\email_template.py'. Reloading...
+INFO:     Started server process [28724]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [28724]
+WARNING:  WatchFiles detected changes in 'app\core\email_template.py'. Reloading...
+INFO:     Started server process [40456]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [40456]
+INFO:     Started server process [35024]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+WARNING:  WatchFiles detected changes in 'app\core\email_template.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [35024]
+INFO:     Started server process [25708]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+WARNING:  WatchFiles detected changes in 'app\modules\landing\service.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [25708]
+INFO:     Started server process [2092]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+ERROR:    Exception in ASGI application
 Traceback (most recent call last):
-  File "C:\Users\andre\AppData\Local\Programs\Python\Python312\Lib\multiprocessing\process.py", line 314, in _bootstrap
-    self.run()
-  File "C:\Users\andre\AppData\Local\Programs\Python\Python312\Lib\multiprocessing\process.py", line 108, in run
-    self._target(*self._args, **self._kwargs)
-  File "C:\Users\andre\OneDrive\Documentos\GitHub\CLINIX\backend\.venv\Lib\site-packages\uvicorn\_subprocess.py", line 73, in subprocess_started
-    sys.stdin = os.fdopen(stdin_fileno)  # pragma: full coverage
-                ^^^^^^^^^^^^^^^^^^^^^^^
-  File "<frozen os>", line 1066, in fdopen
-  File "<frozen codecs>", line 309, in __init__
-KeyboardInterrupt
-INFO:     Started server process [19280]
-INFO:     Waiting for application startup.
-INFO:     Application startup complete.
-WARNING:  WatchFiles detected changes in 'app\core\dependencies.py'. Reloading...
-INFO:     Shutting down
-INFO:     Waiting for application shutdown.
-INFO:     Application shutdown complete.
-INFO:     Finished server process [19280]
-WARNING:  WatchFiles detected changes in 'app\modules\personal\service.py', 'app\modules\personal\router.py', 'app\modules\admisiones\router.py', 'app\modules\citas\service.py', 'app\modules\pacientes\service.py', 'app\modules\pacientes\router.py', 'app\modules\admisiones\service.py', 'app\modules\citas\router.py'. Reloading...
-Process SpawnProcess-4:
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 2127, in _exec_insertmany_context
+    dialect.do_execute(
+    ~~~~~~~~~~~~~~~~~~^
+        cursor,
+        ^^^^^^^
+    ...<2 lines>...
+        context,
+        ^^^^^^^^
+    )
+    ^
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\sqlalchemy\engine\default.py", line 952, in do_execute
+    cursor.execute(statement, parameters)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+pyodbc.IntegrityError: ('23000', "[23000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Infracción de la restricción UNIQUE KEY 'UQ__USUARIO__A9D10534583B4108'. No se puede insertar una clave duplicada en el objeto 'dbo.USUARIO'. El valor de la clave duplicada es (luisgqalvarado@gmail.com). (2627) (SQLExecDirectW); [23000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Se terminó la instrucción. (3621)")
+
+The above exception was the direct cause of the following exception:
+
 Traceback (most recent call last):
-  File "C:\Users\andre\AppData\Local\Programs\Python\Python312\Lib\multiprocessing\process.py", line 314, in _bootstrap
-    self.run()
-  File "C:\Users\andre\AppData\Local\Programs\Python\Python312\Lib\multiprocessing\process.py", line 108, in run
-    self._target(*self._args, **self._kwargs)
-  File "C:\Users\andre\OneDrive\Documentos\GitHub\CLINIX\backend\.venv\Lib\site-packages\uvicorn\_subprocess.py", line 73, in subprocess_started
-    sys.stdin = os.fdopen(stdin_fileno)  # pragma: full coverage
-                ^^^^^^^^^^^^^^^^^^^^^^^
-  File "<frozen os>", line 1066, in fdopen
-  File "<frozen codecs>", line 309, in __init__
-KeyboardInterrupt
-WARNING:  WatchFiles detected changes in 'app\modules\dashboard\router.py'. Reloading...
-INFO:     Started server process [10812]
-INFO:     Waiting for application startup.
-INFO:     Application startup complete.
-INFO:     Shutting down
-INFO:     Waiting for application shutdown.
-INFO:     Application shutdown complete.
-INFO:     Finished server process [10812]
-INFO:     Started server process [18576]
-INFO:     Waiting for application startup.
-INFO:     Application startup complete.
-WARNING:  WatchFiles detected changes in 'app\modules\dashboard\service.py'. Reloading...
-INFO:     Shutting down
-INFO:     Waiting for application shutdown.
-INFO:     Application shutdown complete.
-INFO:     Finished server process [18576]
-INFO:     Started server process [9080]
-INFO:     Waiting for application startup.
-INFO:     Application startup complete.
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\uvicorn\protocols\http\httptools_impl.py", line 421, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        self.scope, self.receive, self.send
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\uvicorn\middleware\proxy_headers.py", line 62, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\fastapi\applications.py", line 1163, in __call__
+    await super().__call__(scope, receive, send)
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\starlette\applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\starlette\middleware\errors.py", line 186, in __call__
+    raise exc
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\starlette\middleware\cors.py", line 96, in __call__
+    await self.simple_response(scope, receive, send, request_headers=headers)
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\starlette\middleware\cors.py", line 154, in simple_response
+    await self.app(scope, receive, send)
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\starlette\routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\fastapi\routing.py", line 2531, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\fastapi\routing.py", line 1700, in handle
+    await self.original_router.handle(scope, receive, send)
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\fastapi\routing.py", line 2586, in handle
+    await included_router._handle_selected(scope, receive, send)
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\fastapi\routing.py", line 1720, in _handle_selected
+    await original_route.handle(scope, receive, send)
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\fastapi\routing.py", line 1239, in handle
+    await app(scope, receive, send)
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\fastapi\routing.py", line 150, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\fastapi\routing.py", line 136, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\fastapi\routing.py", line 690, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\fastapi\routing.py", line 346, in run_endpoint_function
+    return await run_in_threadpool(dependant.call, **values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\starlette\concurrency.py", line 34, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\anyio\to_thread.py", line 63, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        func, args, abandon_on_cancel=abandon_on_cancel, limiter=limiter
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2592, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 1029, in run
+    result = context.run(func, *args)
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\app\modules\landing\router.py", line 21, in create_landing_contact
+    return LandingService(db).create_contact(data)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\app\modules\landing\service.py", line 287, in create_contact
+    self.db.commit()
+    ~~~~~~~~~~~~~~^^
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 2035, in commit
+    trans.commit(_to_root=True)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "<string>", line 2, in commit
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\sqlalchemy\orm\state_changes.py", line 137, in _go
+    ret_value = fn(self, *arg, **kw)
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 1316, in commit
+    self._prepare_impl()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "<string>", line 2, in _prepare_impl
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\sqlalchemy\orm\state_changes.py", line 137, in _go
+    ret_value = fn(self, *arg, **kw)
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 1290, in _prepare_impl
+    self.session.flush()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 4353, in flush
+    self._flush(objects)
+    ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 4488, in _flush
+    with util.safe_reraise():
+         ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\sqlalchemy\util\langhelpers.py", line 122, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 4449, in _flush
+    flush_context.execute()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\sqlalchemy\orm\unitofwork.py", line 465, in execute
+    rec.execute(self)
+    ~~~~~~~~~~~^^^^^^
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\sqlalchemy\orm\unitofwork.py", line 641, in execute
+    util.preloaded.orm_persistence.save_obj(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self.mapper,
+        ^^^^^^^^^^^^
+        uow.states_for_mapper_hierarchy(self.mapper, False, False),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        uow,
+        ^^^^
+    )
+    ^
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\sqlalchemy\orm\persistence.py", line 94, in save_obj
+    _emit_insert_statements(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        base_mapper,
+        ^^^^^^^^^^^^
+    ...<3 lines>...
+        insert,
+        ^^^^^^^
+    )
+    ^
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\sqlalchemy\orm\persistence.py", line 1144, in _emit_insert_statements
+    result = connection.execute(
+        statement, multiparams, execution_options=execution_options
+    )
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1421, in execute
+    return meth(
+        self,
+        distilled_parameters,
+        execution_options or NO_OPTIONS,
+    )
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\sqlalchemy\sql\elements.py", line 526, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self, distilled_params, execution_options
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1643, in _execute_clauseelement
+    ret = self._execute_context(
+        dialect,
+    ...<8 lines>...
+        cache_hit=cache_hit,
+    )
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1846, in _execute_context
+    return self._exec_insertmany_context(dialect, context)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 2135, in _exec_insertmany_context
+    self._handle_dbapi_exception(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        e,
+        ^^
+    ...<4 lines>...
+        is_sub_exec=True,
+        ^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 2365, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 2127, in _exec_insertmany_context
+    dialect.do_execute(
+    ~~~~~~~~~~~~~~~~~~^
+        cursor,
+        ^^^^^^^
+    ...<2 lines>...
+        context,
+        ^^^^^^^^
+    )
+    ^
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\sqlalchemy\engine\default.py", line 952, in do_execute
+    cursor.execute(statement, parameters)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+sqlalchemy.exc.IntegrityError: (pyodbc.IntegrityError) ('23000', "[23000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Infracción de la restricción UNIQUE KEY 'UQ__USUARIO__A9D10534583B4108'. No se puede insertar una clave duplicada en el objeto 'dbo.USUARIO'. El valor de la clave duplicada es (luisgqalvarado@gmail.com). (2627) (SQLExecDirectW); [23000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Se terminó la instrucción. (3621)")
+[SQL: INSERT INTO [USUARIO] ([ClinicalID], [RoleID], [UbicacionID], [Nombre], [Apellido], [DNI], [Email], [Telefono], [PasswordHash], [TokenRecuperacion], [TokenExpiracion], [Activo], [FechaCreacion], [UltimoAcceso]) OUTPUT inserted.[UsuarioID], inserted.[ ... 206 characters truncated ... mp_sen(p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12, p13, sen_counter) ORDER BY sen_counter]
+[parameters: (14, 1, None, 'Luis', 'Alvarado', 'ADM00014', 'luisgqalvarado@gmail.com', '987665333', '$2b$12$rdxLLJWJGXLMZ4eBzGY2X.sDMaayFjG1j//1v6wO0rea2ewPJ/ZxW', None, None, 1, datetime.datetime(2026, 7, 7, 0, 59, 41, 80393), None, 14, 4, None, 'Usuario', 'Demo', 'DEM00014', 'demo.clnixws@clinix.demo', '987665333', '$2b$12$r2mkHVZtuUqZnch2gs36oeSNP8xsVXvaHRubh6AALxrbrPsQKt5wK', None, None, 1, datetime.datetime(2026, 7, 7, 0, 59, 41, 80395), None)]
+(Background on this error at: https://sqlalche.me/e/20/gkpj)
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 2127, in _exec_insertmany_context
+    dialect.do_execute(
+    ~~~~~~~~~~~~~~~~~~^
+        cursor,
+        ^^^^^^^
+    ...<2 lines>...
+        context,
+        ^^^^^^^^
+    )
+    ^
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\sqlalchemy\engine\default.py", line 952, in do_execute
+    cursor.execute(statement, parameters)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+pyodbc.IntegrityError: ('23000', "[23000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Infracción de la restricción UNIQUE KEY 'UQ__USUARIO__A9D10534583B4108'. No se puede insertar una clave duplicada en el objeto 'dbo.USUARIO'. El valor de la clave duplicada es (luisgqalvarado@gmail.com). (2627) (SQLExecDirectW); [23000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Se terminó la instrucción. (3621)")
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\uvicorn\protocols\http\httptools_impl.py", line 421, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        self.scope, self.receive, self.send
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\uvicorn\middleware\proxy_headers.py", line 62, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\fastapi\applications.py", line 1163, in __call__
+    await super().__call__(scope, receive, send)
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\starlette\applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\starlette\middleware\errors.py", line 186, in __call__
+    raise exc
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\starlette\middleware\cors.py", line 96, in __call__
+    await self.simple_response(scope, receive, send, request_headers=headers)
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\starlette\middleware\cors.py", line 154, in simple_response
+    await self.app(scope, receive, send)
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\starlette\routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\fastapi\routing.py", line 2531, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\fastapi\routing.py", line 1700, in handle
+    await self.original_router.handle(scope, receive, send)
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\fastapi\routing.py", line 2586, in handle
+    await included_router._handle_selected(scope, receive, send)
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\fastapi\routing.py", line 1720, in _handle_selected
+    await original_route.handle(scope, receive, send)
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\fastapi\routing.py", line 1239, in handle
+    await app(scope, receive, send)
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\fastapi\routing.py", line 150, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\fastapi\routing.py", line 136, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\fastapi\routing.py", line 690, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\fastapi\routing.py", line 346, in run_endpoint_function
+    return await run_in_threadpool(dependant.call, **values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\starlette\concurrency.py", line 34, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\anyio\to_thread.py", line 63, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        func, args, abandon_on_cancel=abandon_on_cancel, limiter=limiter
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2592, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 1029, in run
+    result = context.run(func, *args)
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\app\modules\landing\router.py", line 21, in create_landing_contact
+    return LandingService(db).create_contact(data)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\app\modules\landing\service.py", line 287, in create_contact
+    self.db.commit()
+    ~~~~~~~~~~~~~~^^
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 2035, in commit
+    trans.commit(_to_root=True)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "<string>", line 2, in commit
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\sqlalchemy\orm\state_changes.py", line 137, in _go
+    ret_value = fn(self, *arg, **kw)
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 1316, in commit
+    self._prepare_impl()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "<string>", line 2, in _prepare_impl
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\sqlalchemy\orm\state_changes.py", line 137, in _go
+    ret_value = fn(self, *arg, **kw)
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 1290, in _prepare_impl
+    self.session.flush()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 4353, in flush
+    self._flush(objects)
+    ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 4488, in _flush
+    with util.safe_reraise():
+         ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\sqlalchemy\util\langhelpers.py", line 122, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 4449, in _flush
+    flush_context.execute()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\sqlalchemy\orm\unitofwork.py", line 465, in execute
+    rec.execute(self)
+    ~~~~~~~~~~~^^^^^^
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\sqlalchemy\orm\unitofwork.py", line 641, in execute
+    util.preloaded.orm_persistence.save_obj(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self.mapper,
+        ^^^^^^^^^^^^
+        uow.states_for_mapper_hierarchy(self.mapper, False, False),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        uow,
+        ^^^^
+    )
+    ^
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\sqlalchemy\orm\persistence.py", line 94, in save_obj
+    _emit_insert_statements(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        base_mapper,
+        ^^^^^^^^^^^^
+    ...<3 lines>...
+        insert,
+        ^^^^^^^
+    )
+    ^
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\sqlalchemy\orm\persistence.py", line 1144, in _emit_insert_statements
+    result = connection.execute(
+        statement, multiparams, execution_options=execution_options
+    )
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1421, in execute
+    return meth(
+        self,
+        distilled_parameters,
+        execution_options or NO_OPTIONS,
+    )
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\sqlalchemy\sql\elements.py", line 526, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self, distilled_params, execution_options
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1643, in _execute_clauseelement
+    ret = self._execute_context(
+        dialect,
+    ...<8 lines>...
+        cache_hit=cache_hit,
+    )
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1846, in _execute_context
+    return self._exec_insertmany_context(dialect, context)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 2135, in _exec_insertmany_context
+    self._handle_dbapi_exception(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        e,
+        ^^
+    ...<4 lines>...
+        is_sub_exec=True,
+        ^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 2365, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 2127, in _exec_insertmany_context
+    dialect.do_execute(
+    ~~~~~~~~~~~~~~~~~~^
+        cursor,
+        ^^^^^^^
+    ...<2 lines>...
+        context,
+        ^^^^^^^^
+    )
+    ^
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\sqlalchemy\engine\default.py", line 952, in do_execute
+    cursor.execute(statement, parameters)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+sqlalchemy.exc.IntegrityError: (pyodbc.IntegrityError) ('23000', "[23000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Infracción de la restricción UNIQUE KEY 'UQ__USUARIO__A9D10534583B4108'. No se puede insertar una clave duplicada en el objeto 'dbo.USUARIO'. El valor de la clave duplicada es (luisgqalvarado@gmail.com). (2627) (SQLExecDirectW); [23000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Se terminó la instrucción. (3621)")
+[SQL: INSERT INTO [USUARIO] ([ClinicalID], [RoleID], [UbicacionID], [Nombre], [Apellido], [DNI], [Email], [Telefono], [PasswordHash], [TokenRecuperacion], [TokenExpiracion], [Activo], [FechaCreacion], [UltimoAcceso]) OUTPUT inserted.[UsuarioID], inserted.[ ... 206 characters truncated ... mp_sen(p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12, p13, sen_counter) ORDER BY sen_counter]
+[parameters: (15, 1, None, 'Luis', 'Alvarado', 'ADM00015', 'luisgqalvarado@gmail.com', '987665333', '$2b$12$hY6vs9j44shwElihGOZolOIfrL1gcpNyGt5Ce4VKbBDYLft3zE8/W', None, None, 1, datetime.datetime(2026, 7, 7, 1, 0, 0, 666204), None, 15, 4, None, 'Usuario', 'Demo', 'DEM00015', 'demo.clnixws@clinix.demo', '987665333', '$2b$12$VwsILWhC5.wTb8cCTIkqcO9L6aYbVayqIbscBwg/V8.c4T.KZKF.e', None, None, 1, datetime.datetime(2026, 7, 7, 1, 0, 0, 666206), None)]
+(Background on this error at: https://sqlalche.me/e/20/gkpj)
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 2127, in _exec_insertmany_context
+    dialect.do_execute(
+    ~~~~~~~~~~~~~~~~~~^
+        cursor,
+        ^^^^^^^
+    ...<2 lines>...
+        context,
+        ^^^^^^^^
+    )
+    ^
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\sqlalchemy\engine\default.py", line 952, in do_execute
+    cursor.execute(statement, parameters)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+pyodbc.IntegrityError: ('23000', "[23000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Infracción de la restricción UNIQUE KEY 'UQ__USUARIO__A9D10534583B4108'. No se puede insertar una clave duplicada en el objeto 'dbo.USUARIO'. El valor de la clave duplicada es (luisgqalvarado@gmail.com). (2627) (SQLExecDirectW); [23000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Se terminó la instrucción. (3621)")
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\uvicorn\protocols\http\httptools_impl.py", line 421, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        self.scope, self.receive, self.send
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\uvicorn\middleware\proxy_headers.py", line 62, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\fastapi\applications.py", line 1163, in __call__
+    await super().__call__(scope, receive, send)
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\starlette\applications.py", line 90, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\starlette\middleware\errors.py", line 186, in __call__
+    raise exc
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\starlette\middleware\cors.py", line 96, in __call__
+    await self.simple_response(scope, receive, send, request_headers=headers)
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\starlette\middleware\cors.py", line 154, in simple_response
+    await self.app(scope, receive, send)
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\starlette\routing.py", line 660, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\fastapi\routing.py", line 2531, in app
+    await route.handle(scope, receive, send)
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\fastapi\routing.py", line 1700, in handle
+    await self.original_router.handle(scope, receive, send)
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\fastapi\routing.py", line 2586, in handle
+    await included_router._handle_selected(scope, receive, send)
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\fastapi\routing.py", line 1720, in _handle_selected
+    await original_route.handle(scope, receive, send)
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\fastapi\routing.py", line 1239, in handle
+    await app(scope, receive, send)
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\fastapi\routing.py", line 150, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\fastapi\routing.py", line 136, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\fastapi\routing.py", line 690, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\fastapi\routing.py", line 346, in run_endpoint_function
+    return await run_in_threadpool(dependant.call, **values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\starlette\concurrency.py", line 34, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\anyio\to_thread.py", line 63, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        func, args, abandon_on_cancel=abandon_on_cancel, limiter=limiter
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2592, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 1029, in run
+    result = context.run(func, *args)
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\app\modules\landing\router.py", line 21, in create_landing_contact
+    return LandingService(db).create_contact(data)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\app\modules\landing\service.py", line 287, in create_contact
+    self.db.commit()
+    ~~~~~~~~~~~~~~^^
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 2035, in commit
+    trans.commit(_to_root=True)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "<string>", line 2, in commit
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\sqlalchemy\orm\state_changes.py", line 137, in _go
+    ret_value = fn(self, *arg, **kw)
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 1316, in commit
+    self._prepare_impl()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "<string>", line 2, in _prepare_impl
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\sqlalchemy\orm\state_changes.py", line 137, in _go
+    ret_value = fn(self, *arg, **kw)
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 1290, in _prepare_impl
+    self.session.flush()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 4353, in flush
+    self._flush(objects)
+    ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 4488, in _flush
+    with util.safe_reraise():
+         ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\sqlalchemy\util\langhelpers.py", line 122, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 4449, in _flush
+    flush_context.execute()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\sqlalchemy\orm\unitofwork.py", line 465, in execute
+    rec.execute(self)
+    ~~~~~~~~~~~^^^^^^
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\sqlalchemy\orm\unitofwork.py", line 641, in execute
+    util.preloaded.orm_persistence.save_obj(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self.mapper,
+        ^^^^^^^^^^^^
+        uow.states_for_mapper_hierarchy(self.mapper, False, False),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        uow,
+        ^^^^
+    )
+    ^
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\sqlalchemy\orm\persistence.py", line 94, in save_obj
+    _emit_insert_statements(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        base_mapper,
+        ^^^^^^^^^^^^
+    ...<3 lines>...
+        insert,
+        ^^^^^^^
+    )
+    ^
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\sqlalchemy\orm\persistence.py", line 1144, in _emit_insert_statements
+    result = connection.execute(
+        statement, multiparams, execution_options=execution_options
+    )
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1421, in execute
+    return meth(
+        self,
+        distilled_parameters,
+        execution_options or NO_OPTIONS,
+    )
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\sqlalchemy\sql\elements.py", line 526, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self, distilled_params, execution_options
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1643, in _execute_clauseelement
+    ret = self._execute_context(
+        dialect,
+    ...<8 lines>...
+        cache_hit=cache_hit,
+    )
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1846, in _execute_context
+    return self._exec_insertmany_context(dialect, context)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 2135, in _exec_insertmany_context
+    self._handle_dbapi_exception(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        e,
+        ^^
+    ...<4 lines>...
+        is_sub_exec=True,
+        ^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 2365, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 2127, in _exec_insertmany_context
+    dialect.do_execute(
+    ~~~~~~~~~~~~~~~~~~^
+        cursor,
+        ^^^^^^^
+    ...<2 lines>...
+        context,
+        ^^^^^^^^
+    )
+    ^
+  File "C:\Users\USER\Documents\Clinix\CLINIX\backend\.venv\Lib\site-packages\sqlalchemy\engine\default.py", line 952, in do_execute
+    cursor.execute(statement, parameters)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+sqlalchemy.exc.IntegrityError: (pyodbc.IntegrityError) ('23000', "[23000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Infracción de la restricción UNIQUE KEY 'UQ__USUARIO__A9D10534583B4108'. No se puede insertar una clave duplicada en el objeto 'dbo.USUARIO'. El valor de la clave duplicada es (luisgqalvarado@gmail.com). (2627) (SQLExecDirectW); [23000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Se terminó la instrucción. (3621)")
+[SQL: INSERT INTO [USUARIO] ([ClinicalID], [RoleID], [UbicacionID], [Nombre], [Apellido], [DNI], [Email], [Telefono], [PasswordHash], [TokenRecuperacion], [TokenExpiracion], [Activo], [FechaCreacion], [UltimoAcceso]) OUTPUT inserted.[UsuarioID], inserted.[ ... 206 characters truncated ... mp_sen(p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12, p13, sen_counter) ORDER BY sen_counter]
+[parameters: (16, 1, None, 'Luis', 'Alvarado', 'ADM00016', 'luisgqalvarado@gmail.com', '987665333', '$2b$12$VGz2CzOkU.aJhZYO3QCTKeUHqvL03I3GJfW.SipLjkI6p8I2jt8NC', None, None, 1, datetime.datetime(2026, 7, 7, 1, 0, 54, 378473), None, 16, 4, None, 'Usuario', 'Demo', 'DEM00016', 'demo.clnixws@clinix.demo', '987665333', '$2b$12$F1c89.fNyGfHmufnSoO0AugLJ8PB5yogi5PMe.hVSHJ4o8H.8NPBG', None, None, 1, datetime.datetime(2026, 7, 7, 1, 0, 54, 378478), None)]
+(Background on this error at: https://sqlalche.me/e/20/gkpj)

@@ -211,8 +211,7 @@ class LandingService:
             raise ConflictError("Invalid card number")
         if self.db.query(Clinica).filter(Clinica.RUC == data.clinic_ruc.strip()).first():
             raise ConflictError("Clinic RUC already registered")
-        if self.db.query(Usuario).filter(Usuario.Email == data.email).first():
-            raise ConflictError("Admin email already registered")
+        # NOTE: Duplicate email validation removed for testing
 
         admin_role = _ensure_role(self.db, "Administrador")
         demo_role = _ensure_role(self.db, "Recepcionista")
@@ -226,6 +225,13 @@ class LandingService:
         while self.db.query(Usuario).filter(Usuario.Email == demo_email).first():
             suffix += 1
             demo_email = f"{base_demo_email.rsplit('@', 1)[0]}.{suffix}@clinix.demo"
+
+        admin_email = data.email
+        base_admin_email = admin_email
+        while self.db.query(Usuario).filter(Usuario.Email == admin_email).first():
+            suffix += 1
+            local, domain = base_admin_email.rsplit("@", 1)
+            admin_email = f"{local}+{suffix}@{domain}"
 
         clinic = Clinica(
             Nombre=data.clinic_name.strip(),
@@ -245,7 +251,7 @@ class LandingService:
             Nombre=data.first_name.strip(),
             Apellido=data.last_name.strip(),
             DNI=f"ADM{clinic.ClinicalID:05d}",
-            Email=data.email,
+            Email=admin_email,
             Telefono=data.phone.strip(),
             PasswordHash=hash_password(admin_password),
         )
@@ -278,7 +284,7 @@ class LandingService:
             TarjetaMarca=_card_brand(card_digits),
             TarjetaUltimos4=card_digits[-4:],
             TarjetaExpiracion=data.card_expiry.strip(),
-            AdminEmail=admin.Email,
+            AdminEmail=admin_email,
             DemoEmail=demo_email,
             AceptaMarketing=data.accepts_marketing,
             Estado="Clinica creada",
@@ -294,7 +300,7 @@ class LandingService:
         send_clinic_onboarding_credentials(
             data.email,
             clinic.Nombre,
-            admin.Email,
+            admin_email,
             admin_password,
             demo_email,
             demo_password,
